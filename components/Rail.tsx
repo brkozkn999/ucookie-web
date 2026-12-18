@@ -1,26 +1,33 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { Arrow } from "./Icons";
+import { useRef, type PointerEvent, type ReactNode } from "react";
 
-export const Rail = ({ label, back, next, children }: { label: string; back: string; next: string; children: ReactNode }) => {
-  const rail = useRef<HTMLDivElement>(null);
-  const move = (way: number) => {
-    const node = rail.current;
-    const card = node?.querySelector("li");
-    if (!node || !card) return;
-    node.scrollBy({ left: way * card.offsetWidth * 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+export const Rail = ({ label, children }: { label: string; children: ReactNode }) => {
+  const grab = useRef<{ x: number; left: number } | null>(null);
+
+  const down = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    grab.current = { x: event.clientX, left: event.currentTarget.scrollLeft };
+  };
+  const move = (event: PointerEvent<HTMLDivElement>) => {
+    if (!grab.current) return;
+    const node = event.currentTarget;
+    const distance = event.clientX - grab.current.x;
+    if (!node.dataset.drag && Math.abs(distance) < 4) return;
+    if (!node.dataset.drag) {
+      node.dataset.drag = "true";
+      node.setPointerCapture(event.pointerId);
+    }
+    node.scrollLeft = grab.current.left - distance;
+  };
+  const up = (event: PointerEvent<HTMLDivElement>) => {
+    grab.current = null;
+    delete event.currentTarget.dataset.drag;
   };
 
   return (
-    <div>
-      <div className="rail-view">
-        <div className="rail" ref={rail} role="region" aria-label={label} tabIndex={0}>{children}</div>
-      </div>
-      <div className="rail-moves">
-        <button type="button" aria-label={back} onClick={() => move(-1)}><Arrow back /></button>
-        <button type="button" aria-label={next} onClick={() => move(1)}><Arrow /></button>
-      </div>
+    <div className="rail-view">
+      <div className="rail" role="region" aria-label={label} tabIndex={0} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up}>{children}</div>
     </div>
   );
 };

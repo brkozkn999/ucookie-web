@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
-import { content } from "./content";
-import { COMPANY, PAGE_KEYS, ROUTES, SITE_URL, absolute, route, type Lang, type PageKey } from "./site";
+import { content, homeQuestions } from "./content";
+import { COMPANY, PAGE_KEYS, ROUTES, SITE_URL, UPDATED, absolute, route, type Lang, type PageKey } from "./site";
 
 export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
   const { title, description } = content[lang].meta[page];
   const url = absolute(route(page, lang));
+  const { social } = content[lang];
+  const home = page === "home";
   return {
     title,
     description,
+    keywords: home ? social.keywords : undefined,
+    authors: [{ name: COMPANY.name, url: COMPANY.url }],
+    publisher: COMPANY.name,
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    formatDetection: { telephone: false },
     alternates: {
       canonical: url,
       languages: { tr: absolute(ROUTES[page].tr), en: absolute(ROUTES[page].en), "x-default": absolute(ROUTES[page].tr) },
@@ -15,14 +22,14 @@ export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
     openGraph: {
       type: "website",
       siteName: "UCookie",
-      title,
-      description,
+      title: home ? social.title : title,
+      description: home ? social.text : description,
       url,
       locale: lang === "tr" ? "tr_TR" : "en_US",
       alternateLocale: lang === "tr" ? "en_US" : "tr_TR",
       images: [{ url: absolute(`/og-${lang}.jpg`), width: 1200, height: 630, alt: content[lang].hero.title.join(" ") }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [absolute(`/og-${lang}.jpg`)] },
+    twitter: { card: "summary_large_image", title: home ? social.longTitle : title, description: home ? social.longText : description, images: [absolute(`/og-${lang}.jpg`)] },
   };
 };
 
@@ -59,17 +66,15 @@ const breadcrumb = (page: PageKey, lang: Lang) => {
   };
 };
 
-const faq = (lang: Lang) => ({
+const faq = (page: PageKey, lang: Lang) => ({
   "@type": "FAQPage",
-  "@id": `${absolute(route("faq", lang))}#faq`,
+  "@id": `${absolute(route(page, lang))}#faq`,
   inLanguage: lang,
-  mainEntity: content[lang].faq.groups.flatMap((group) =>
-    group.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a.join(" ") },
-    })),
-  ),
+  mainEntity: (page === "home" ? homeQuestions(lang) : content[lang].faq.groups.flatMap((group) => group.items)).map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a.join(" ") },
+  })),
 });
 
 const software = (lang: Lang) => ({
@@ -106,6 +111,7 @@ const PAGE_TYPE: Record<PageKey, string> = {
   customers: "CollectionPage",
   about: "AboutPage",
   contact: "ContactPage",
+  cookies: "WebPage",
 };
 
 export const pageSchema = (page: PageKey, lang: Lang) => {
@@ -114,11 +120,11 @@ export const pageSchema = (page: PageKey, lang: Lang) => {
   const graph: object[] = [
     organization,
     { "@type": "WebSite", "@id": SITE, url: SITE_URL, name: "UCookie", inLanguage: ["tr", "en"], publisher: { "@id": ORG } },
-    { "@type": PAGE_TYPE[page], "@id": `${url}#page`, url, name: title, description, inLanguage: lang, isPartOf: { "@id": SITE }, about: { "@id": APP } },
+    { "@type": PAGE_TYPE[page], "@id": `${url}#page`, url, name: title, description, inLanguage: lang, dateModified: UPDATED, isPartOf: { "@id": SITE }, about: { "@id": APP } },
     software(lang),
   ];
   graph.push(page === "home" ? film(lang) : breadcrumb(page, lang));
-  if (page === "faq") graph.push(faq(lang));
+  if (page === "faq" || page === "home") graph.push(faq(page, lang));
   return { "@context": "https://schema.org", "@graph": graph };
 };
 

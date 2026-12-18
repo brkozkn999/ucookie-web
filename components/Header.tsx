@@ -21,6 +21,8 @@ export const Header = ({ page, lang, text }: { page: PageKey; lang: Lang; text: 
       frame = 0;
       const y = Math.max(0, window.scrollY);
       if (Math.abs(y - last) < 8 && y > 8) return;
+      const room = document.documentElement.scrollHeight - innerHeight - y;
+      document.documentElement.dataset.scroll = y > last && y > 80 && room > 48 ? "down" : "up";
       const node = bar.current;
       if (node) {
         node.dataset.hidden = String(y > last && y > 160 && !node.contains(document.activeElement));

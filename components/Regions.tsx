@@ -1,16 +1,19 @@
 import type { Content } from "@/lib/content.tr";
 import { Rail } from "./Rail";
-import { Words } from "./Words";
+import { Go, Title } from "./Shot";
 
 const SHAPES = ["tr", "eu", "uk", "br", "ca", "world"];
 
-export const Regions = ({ text }: { text: Content["regions"] }) => (
+export const Regions = ({ text, go, href }: { text: Content["regions"]; go: string; href: string }) => (
   <section className="field regions">
     <div className="caption">
-      <h2><Words text={text.title} /></h2>
-      <p>{text.text}</p>
+      <Title text={text.title} href={href} />
+      <div>
+        <p>{text.text}</p>
+        <Go text={go} href={href} />
+      </div>
     </div>
-    <Rail label={text.hint} back={text.back} next={text.next}>
+    <Rail label={text.hint}>
       <ul>
         {text.items.map((item, index) => (
           <li key={item.place}>

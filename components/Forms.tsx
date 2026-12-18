@@ -10,7 +10,7 @@ const Sample = ({ shape, text, name, about, first }: { shape: "box" | "bar"; tex
   return (
     <article className="form">
       <div className="form-stage" data-shape={shape} style={{ "--brand": COLORS[color] } as CSSProperties} aria-hidden="true">
-        <img src={shape === "box" ? "/hero/kurabiye-960.avif" : "/hero/yigin-960.avif"} alt="" loading="lazy" decoding="async" />
+        <img src={shape === "box" ? "/hero/butun-960.avif" : "/hero/isirik-960.avif"} alt="" loading="lazy" decoding="async" />
         <div className="sample">
           <div>
             <strong>{text.banner.title}</strong>

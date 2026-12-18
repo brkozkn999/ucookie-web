@@ -6,30 +6,25 @@ import type { Content } from "@/lib/content.tr";
 import { setChoice, useChoice, type Category } from "@/lib/consent";
 
 const CATEGORIES: Category[] = ["functional", "analytics", "ads"];
-const TALL = "(max-aspect-ratio: 1/1)";
+const SIZES = "(max-width: 48em) min(100vw, 27rem), 46rem";
 
-const wideSet = (name: string) => [1440, 1920, 2880].map((w) => `/hero/${name}-${w}.avif ${w}w`).join(", ");
-const tallSet = (name: string) => [780, 960, 1170].map((w) => `/hero/${name}-m-${w}.avif ${w}w`).join(", ");
-const TALL_SIZES = "max(100vw, 28.5rem)";
-const WIDE_SIZES = "max(100vw, 150svh)";
-
-const Layer = ({ name, on, base }: { name: string; on?: boolean; base?: boolean }) => (
-  <picture>
-    <source media={TALL} srcSet={tallSet(name)} sizes={TALL_SIZES} type="image/avif" />
+const Layer = ({ name, on }: { name?: Category; on?: boolean }) => {
+  const file = name ? `/hero/butun-${name}` : "/hero/butun";
+  return (
     <img
-      className={base ? "cookie-base" : "cookie-chips"}
+      className={name ? "cookie-chips" : "cookie-base"}
       data-on={on}
-      srcSet={wideSet(name)}
-      sizes={WIDE_SIZES}
-      src={`/hero/${name}-1440.avif`}
-      width={2880}
-      height={1296}
+      srcSet={[640, 960, 1440, 1920].map((width) => `${file}-${width}.avif ${width}w`).join(", ")}
+      sizes={SIZES}
+      src={`${file}-960.avif`}
+      width={1920}
+      height={1228}
       alt=""
-      decoding={base ? "sync" : "async"}
-      fetchPriority={base ? "high" : "low"}
+      decoding={name ? "async" : "sync"}
+      fetchPriority={name ? "low" : "high"}
     />
-  </picture>
-);
+  );
+};
 
 export const Hero = ({ text, contact, features }: { text: Content["hero"]; contact: string; features: string }) => {
   const choice = useChoice();
@@ -61,7 +56,7 @@ export const Hero = ({ text, contact, features }: { text: Content["hero"]; conta
       </div>
       <div className="cookie">
         <div className="cookie-scene" aria-hidden="true">
-          <Layer name="kurabiye" base />
+          <Layer />
           {ready && CATEGORIES.map((key) => <Layer key={key} name={key} on={choice[key]} />)}
         </div>
       </div>

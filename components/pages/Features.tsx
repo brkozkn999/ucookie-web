@@ -21,14 +21,22 @@ export const Features = ({ lang }: { lang: Lang }) => {
             <h2>{group.title}</h2>
             <p>{group.text}</p>
           </div>
+          {demos[index] && <div className="feature-demo">{demos[index]}</div>}
           <dl>
-            {group.items.map(([name, about]) => (
-              <div key={name}><dt>{name}</dt><dd>{about}</dd></div>
+            {group.items.map(([name, about], item) => (
+              <div id={`${group.id}-${item + 1}`} key={name}><dt>{name}</dt><dd>{about}</dd></div>
             ))}
           </dl>
-          {demos[index] && <div className="feature-demo">{demos[index]}</div>}
         </section>
       ))}
+      <section className="section specs">
+        <h2>{features.specs.title}</h2>
+        <dl>
+          {features.specs.items.map(([name, about]) => (
+            <div key={name}><dt>{name}</dt><dd>{about}</dd></div>
+          ))}
+        </dl>
+      </section>
     </Inner>
   );
 };

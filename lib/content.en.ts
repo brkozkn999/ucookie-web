@@ -26,12 +26,25 @@ export const en: Content = {
       description:
         "UCookie is the cookie consent product of Uzman CRM, a technology company founded in 2011 in Istanbul, Türkiye.",
     },
+    cookies: {
+      title: "Cookie policy | UCookie",
+      description: "Which cookies ucookie.com.tr uses, how long they last and how to delete them, including the live chat cookies.",
+    },
     contact: {
       title: "Demo and contact | UCookie",
       description: "Ask for a UCookie demo or send us a question. Phone: +90 216 642 53 88. Ümraniye, Istanbul, Türkiye.",
     },
   },
+  social: {
+    title: "Cookie consent with UCookie",
+    text: "Finds cookies, asks for consent, applies it and keeps proof.",
+    longTitle: "UCookie: cookie consent platform for GDPR and KVKK",
+    longText: "UCookie scans your site for cookies, asks visitors for consent, applies their choice and keeps the record. Google Consent Mode v2 is built in and setup is one line of script.",
+    keywords: ["cookie consent", "consent management platform", "GDPR cookie banner", "KVKK cookie consent", "Google Consent Mode v2", "cookie scanner", "consent records", "UCookie"],
+  },
+  updated: "Last updated:",
   nav: {
+    cookies: "Cookie policy",
     features: "Features",
     customers: "Customers",
     faq: "FAQ",
@@ -74,7 +87,8 @@ export const en: Content = {
   },
   studio: {
     title: "Make the window look like you",
-    text: "Try it here: type a headline, change the colour or the theme. In Banner Studio the preview updates as you type, and publishing never touches your code.",
+    text: "In Banner Studio you write the headline and pick the colour and theme. The preview updates as you type, and publishing never touches your code.",
+    alt: "Banner Studio screen: typeface, brand colour and theme settings on the left, a preview of the consent window on the right",
     demo: {
       label: "Banner Studio, interactive example",
       name: "Banner Studio",
@@ -119,6 +133,7 @@ export const en: Content = {
   scan: {
     title: "See what your site sets first",
     text: "The scanner walks through your pages and lists each cookie with its provider and lifetime. One click sorts them into categories, and you can correct any of them by hand. Turn on the weekly scan and newly added cookies show up too.",
+    alt: "Cookie Scanner screen: eight cookies listed with their provider, lifetime and category",
     demo: {
       label: "Cookie Scanner, interactive example",
       name: "Cookie Scanner",
@@ -138,7 +153,7 @@ export const en: Content = {
     items: [
       {
         title: "You add the code once",
-        text: "Place the script in the head of your page. Every later change is published from the panel, so you never go back to the code. Sites that use Google tags get a second starter snippet from the panel.",
+        text: "Place the script, about 70 KB compressed, in the head of your page. Every later change is published from the panel, so you never go back to the code. Sites that use Google tags get a second starter snippet from the panel.",
       },
       {
         title: "Google hears the choice right away",
@@ -151,6 +166,8 @@ export const en: Content = {
     ],
     copy: "Copy",
     copied: "Copied",
+    paste: "Now paste it into the <head> of your site.",
+    manual: "The code is selected. Press Ctrl+C to copy it.",
     granted: "granted",
     denied: "denied",
     signals: "Consent Mode signals",
@@ -166,13 +183,12 @@ export const en: Content = {
       { place: "California", law: "CCPA / CPRA", mode: "Right to opt out", text: "Cookies run, and visitors can object to the sale or sharing of their data." },
       { place: "Everywhere else", law: "Your call", mode: "Notice", text: "Show an information bar only, or turn the window off." },
     ],
-    back: "Previous regions",
-    next: "Next regions",
     hint: "Region rules, horizontally scrollable list",
   },
   records: {
     title: "Who agreed to what, on record",
-    text: "Each choice is stored with its time, region and categories. Look a visitor up by consent ID when they ask, and hand over the consent receipt in an audit. Pick a record to open its receipt.",
+    text: "Each choice is stored with its time, region and categories. Look a visitor up by consent ID when they ask, and hand over the consent receipt in an audit.",
+    alt: "Consent Records screen: time, visitor, region, status and accepted categories in a list",
     note: "Panel examples use sample data.",
     demo: {
       label: "Consent Records, interactive example",
@@ -189,6 +205,14 @@ export const en: Content = {
       refused: "refused",
     },
     kinds: ["Necessary", "Functional", "Analytics", "Advertising"],
+  },
+  go: {
+    demo: "Try it on the Features page",
+    more: "See the details",
+  },
+  whatsapp: {
+    label: "Message us on WhatsApp",
+    message: "Hello, I am contacting you from the UCookie website.",
   },
   customers: {
     title: "They leave cookie consent to us",
@@ -239,6 +263,20 @@ export const en: Content = {
             ],
           },
           {
+            q: "What counts as valid consent?",
+            a: [
+              "Valid consent is a clear action by a visitor who knows what they are agreeing to and is free to refuse. KVKK asks for three things: a specific subject, prior information and free will. For cookies, that means a separate choice per purpose and waiting until the visitor decides.",
+            ],
+            quote: { text: "Silence, pre-ticked boxes or inactivity should not therefore constitute consent.", by: "GDPR, Recital 32", url: "https://gdpr-info.eu/recitals/no-32/" },
+          },
+          {
+            q: "How high are GDPR fines for cookie consent?",
+            a: [
+              "Article 83 of the GDPR sets fines of up to EUR 20 million, or up to 4% of worldwide annual turnover of the previous year, for breaking the conditions for consent. The higher of the two is the ceiling. The national authority sets the amount by the gravity and duration of the breach.",
+            ],
+            quote: { text: "It shall be as easy to withdraw as to give consent.", by: "GDPR, Article 7(3)", url: "https://gdpr-info.eu/art-7-gdpr/" },
+          },
+          {
             q: "Does GDPR affect a site based outside the EU?",
             a: [
               "It can. GDPR covers sites that offer goods or services to people in the European Union or monitor their behaviour, even when the company is based elsewhere. A Turkish store that sells to the EU may have to follow both KVKK and GDPR.",
@@ -265,6 +303,12 @@ export const en: Content = {
             q: "How do I install UCookie?",
             a: [
               "Add your site in the panel and verify that you own the domain. Paste the script line from the panel into the head of your page. Once you adjust the window in Banner Studio and press Publish, it appears on your site.",
+            ],
+          },
+          {
+            q: "Does UCookie slow my site down?",
+            a: [
+              "The UCookie script is about 70 KB compressed and loads with defer. The browser downloads it in the background and page rendering does not wait for it. Analytics and advertising scripts you link to a category also stay off until the visitor allows them.",
             ],
           },
           {
@@ -296,11 +340,11 @@ export const en: Content = {
       "We have completed hundreds of software projects in services, retail, energy, construction, education, aviation, tourism, textiles and automotive.",
     ],
     link: "Meet Uzman CRM",
-    pageTitle: "The team behind the cookie",
+    pageTitle: "The company behind the cookie",
     facts: [
       { n: "2011", t: "founded" },
-      { n: "600+", t: "completed projects" },
-      { n: "20+", t: "years of industry experience" },
+      { n: "700+", t: "completed projects" },
+      { n: "15+", t: "years of industry experience" },
       { n: "30+", t: "specialists on the team" },
     ],
     blocks: [
@@ -311,7 +355,7 @@ export const en: Content = {
   },
   contact: {
     title: "Let's look at your site",
-    text: "Tell us your domain and we will show you how UCookie would sit on your site in a short call.",
+    text: "Send us your question. If you add your website, we will show you how UCookie would look on it in a short call.",
     pageTitle: "Get in touch",
     name: "Full name",
     email: "Email",
@@ -328,10 +372,24 @@ export const en: Content = {
     support: "Support",
     mail: "Email",
     address: "Address",
+    map: "Get directions",
+    privacy: ["Our ", "Privacy Policy", " explains how we process your details."],
   },
   features: {
     title: "Everything UCookie does",
     text: "From adding a site to exporting consent records, in order.",
+    specs: {
+      title: "Technical summary",
+      items: [
+        ["Installation", "One line of script in the head. Sites that use Google tags add a second starter snippet from the panel."],
+        ["Script size", "About 70 KB compressed, loaded with defer."],
+        ["Site platform", "Any site where you can add code to the head."],
+        ["Google", "Consent Mode v2, basic and advanced."],
+        ["Other tags", "Linked to a category and held back until it is allowed."],
+        ["Regional behaviour", "Ask first, right to opt out, notice or off."],
+        ["Data transfer", "Webhooks, API keys and export. Cookie lists import from CSV."],
+      ],
+    },
     groups: [
       {
         id: "find",
@@ -375,12 +433,34 @@ export const en: Content = {
       },
     ],
   },
+  cookies: {
+    title: "Cookie policy",
+    text: "This page covers the cookies used by the website at ucookie.com.tr. Organisations that run UCookie on their own sites list their cookies in their own policies.",
+    none: "We do not use analytics or advertising cookies on this site.",
+    table: "Cookies we use",
+    columns: ["Cookie", "Purpose", "Lifetime"],
+    rows: [
+      ["uzmanChatBot_…", "Recognises you as the same person in live chat. Set when the chat button loads.", "400 days"],
+      ["started_chat_…", "Remembers that you started a conversation.", "1 day"],
+      ["spinocial_messages_…", "Shows your latest messages again after a page reload.", "1 day"],
+      ["spinocial_form_submitted_…", "Remembers that you filled in the form before the chat.", "400 days"],
+    ],
+    blocks: [
+      { title: "How to delete them", text: "You can delete or block this site's cookies in your browser settings. The site keeps working, and live chat treats you as a new visitor." },
+      { title: "Who holds the data", text: "Uzman CRM runs the site and the live chat. The Privacy Policy explains how your personal data is processed." },
+    ],
+    privacy: "Privacy Policy",
+    ask: "Questions? Write to",
+  },
   footer: {
     text: "Cookie consent platform for GDPR and KVKK.",
     product: "Product",
     company: "Company",
     contact: "Contact",
     made: "An Uzman CRM product.",
+    support: "Support",
+    privacy: "Privacy policy",
+    legal: "Legal",
   },
   notFound: {
     title: "Someone ate this page",

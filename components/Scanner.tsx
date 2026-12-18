@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import type { Content } from "@/lib/content.tr";
+import { Down } from "./Icons";
 
 const COOKIES = [
   { name: "_ga", owner: "Google Analytics", life: "2y", kind: 2 },
@@ -69,6 +70,7 @@ export const Scanner = ({ text, kinds }: { text: Content["scan"]["demo"]; kinds:
                 <td>
                   <button type="button" className="kind" data-kind={kind} aria-disabled={scanning} aria-label={`${cookie.name}: ${label}. ${text.change}`} onClick={() => !scanning && turn(index)}>
                     <span key={kind}>{label}</span>
+                    <Down />
                   </button>
                 </td>
               </tr>

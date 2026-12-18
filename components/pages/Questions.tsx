@@ -1,6 +1,6 @@
 import { Faq } from "@/components/Faq";
 import { content } from "@/lib/content";
-import type { Lang } from "@/lib/site";
+import { UPDATED, updatedText, type Lang } from "@/lib/site";
 import { Inner } from "./Inner";
 
 export const Questions = ({ lang }: { lang: Lang }) => {
@@ -14,6 +14,7 @@ export const Questions = ({ lang }: { lang: Lang }) => {
             <Faq items={group.items} name={group.title} />
           </section>
         ))}
+        <p className="updated">{content[lang].updated} <time dateTime={UPDATED}>{updatedText(lang)}</time></p>
       </div>
     </Inner>
   );

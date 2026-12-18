@@ -4,10 +4,13 @@
 - Başlangıçta yalnız zorunlu damlalar açıktır. Kabul ve reddet düğmeleri aynı ağırlıktadır. Bu iki kural değişmez.
 - Renk: `app/globals.css` içindeki `:root` değişkenleri. Amber `#FFBC58` yalnız zemin olarak kullanılır, beyaz üstünde metin rengi olmaz. Seçenekler `renk-secenekleri/` altındadır.
 - Yazı: Funnel Display (başlık), Funnel Sans (metin). İkisi de yerel dosyadır.
-- Ölçek: `html` yazı boyutu ekran genişliğiyle 16 ile 28 px arasında büyür, bütün ölçüler `rem` olduğu için TV'de sayfa küçülmez.
+- Ölçek: tasarım 1280×720 ekrana göre kurulur, orada `1rem` 16 px'tir. Daha büyük ekranda `rem` yavaş büyür, içerik 76 rem genişlikte ortalanır. Yeni ölçü `rem` ile yazılır; başlık, görsel ve logo büyütülmez (ilk sürüm iri bulundu).
 - Hareket: yalnız `transform` ve `opacity`, CSS ile. Kaydırmaya bağlı hareketler desteklenmeyen tarayıcıda durağan kalır. `prefers-reduced-motion` açıkken hepsi kapanır.
 - Bölümleri `Suspense` ile sarma: uzun bölümler HTML'de gizli bloğa taşınır, JavaScript çalıştırmayan botlar metni okuyamaz.
-- Panel ekranları görüntü değil, denenebilen bileşendir (`Studio`, `Scanner`, `Records`). Kendiliğinden oynamaz, ziyaretçi kullanır. Eski ekran görüntüleri `eski/` altındadır.
-- `Suspense` yalnız ana sayfadaki bu üç örneği sarar: mobil hız kazandırır, bölüm metinleri dışarıda kaldığı için botlar okumaya devam eder.
+- Ana sayfada panelin gerçek ekran görüntüleri durur (`Shot`, `public/ekran`), kesilmeden gösterilir. Görüntü, başlık ve düğme Özellikler sayfasındaki ilgili yere gider (`feature()`, `lib/content.ts`). Denenebilen örnekler (`Studio`, `Scanner`, `Records`) yalnız Özellikler sayfasındadır.
+- İlk ekrandaki kurabiye `public/hero/butun-*` katmanlarıdır: taban ve üç çerez kategorisi. Eski yakın çekim `eski/hero` altındadır.
 - Sayfa geçişi `PageMotion` ile yapılır. `html` zemini amber, `main` zemini beyazdır; geçişte araya beyaz girmez.
 - Bölge kartlarındaki hatlar Natural Earth ve US Census verisinden sadeleştirilmiştir (`public/bolge`). Renkleri dosyanın içindedir, palet değişirse onlar da değişir.
+- Hareket süreleri: basma 0,16 sn, düğme içi değişim 0,25 sn, sayfa geçişi 0,42 sn. Giriş ve çıkış `--out`, yer değiştirme `--in-out` eğrisini kullanır. Hover hareketi yalnız fare olan cihazda çalışır.
+- Sağ alt köşe canlı sohbetindir (`Chat`), sol alt köşe WhatsApp'ındır (`Whats`). İkisi yer değiştirmez. Telefonda ilk ekrandaki izin kartının düğmeleri bu köşelere denk geldiğinde ikisi de gizlenir. 1024 pikselden dar ekranda aşağı kaydırınca da gizlenir, yukarı kaydırınca döner. Geniş ekranda sol kenar payı WhatsApp düğmesine yer bırakır, düğme metnin üstüne gelmez.
+- Sohbet script'i ilk harekette ya da 5 saniye sonra yüklenir, açılışı yavaşlatmaz.

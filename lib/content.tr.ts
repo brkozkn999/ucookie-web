@@ -25,13 +25,27 @@ export const tr = {
       description:
         "UCookie, 2011'de kurulan Uzman CRM'in çerez yönetimi ürünüdür. Deneyimimiz, misyonumuz ve değerlerimiz.",
     },
+    cookies: {
+      title: "Çerez politikası | UCookie",
+      description:
+        "ucookie.com.tr hangi çerezleri kullanır, ne kadar saklar ve nasıl silinir. Canlı sohbetin çerezleri ve iletişim bilgileri.",
+    },
     contact: {
       title: "Demo ve iletişim | UCookie",
       description:
         "UCookie demosu isteyin ya da sorunuzu yazın. Telefon: +90 216 642 53 88. Adres: Ümraniye, İstanbul.",
     },
   },
+  social: {
+    title: "UCookie ile çerez izni yönetimi",
+    text: "Çerezleri bulur, izin ister, seçimi uygular, kaydını saklar.",
+    longTitle: "UCookie: KVKK ve GDPR için çerez izni yönetim platformu",
+    longText: "UCookie sitenizdeki çerezleri tarar, ziyaretçiden izin ister, seçimi uygular ve kaydını saklar. Google Consent Mode v2 yerleşiktir, kurulum tek satır script'tir.",
+    keywords: ["çerez yönetimi", "çerez izni", "KVKK çerez", "GDPR çerez onayı", "Google Consent Mode v2", "çerez tarayıcı", "izin kaydı", "UCookie"],
+  },
+  updated: "Son güncelleme:",
   nav: {
+    cookies: "Çerez politikası",
     features: "Özellikler",
     customers: "Referanslar",
     faq: "Merak edilenler",
@@ -74,7 +88,8 @@ export const tr = {
   },
   studio: {
     title: "Pencereyi markanıza uydurun",
-    text: "Buradan deneyin: başlığı yazın, rengi ya da temayı değiştirin. Banner Stüdyo'da önizleme siz yazarken güncellenir, yayınlamak için koda dokunmazsınız.",
+    text: "Banner Stüdyo'da başlığı yazar, rengi ve temayı seçersiniz. Önizleme siz yazarken güncellenir, yayınlamak için koda dokunmazsınız.",
+    alt: "Banner Stüdyo ekranı: solda yazı tipi, marka rengi ve tema ayarları, sağda izin penceresinin önizlemesi",
     demo: {
       label: "Banner Stüdyo, denenebilir örnek",
       name: "Banner Stüdyo",
@@ -119,6 +134,7 @@ export const tr = {
   scan: {
     title: "Önce sitenizde ne var, onu görün",
     text: "Tarayıcı sayfalarınızı gezer, çerezleri sağlayıcısı ve saklama süresiyle listeler. Tek tıkla kategorilere ayırır, isterseniz elle düzeltirsiniz. Haftalık taramayı açarsanız yeni eklenen çerez de gözden kaçmaz.",
+    alt: "Çerez Tarayıcı ekranı: bulunan sekiz çerez, sağlayıcısı, saklama süresi ve kategorisiyle listeleniyor",
     demo: {
       label: "Çerez Tarayıcı, denenebilir örnek",
       name: "Çerez Tarayıcı",
@@ -138,7 +154,7 @@ export const tr = {
     items: [
       {
         title: "Kodu bir kez eklersiniz",
-        text: "Script'i sayfanızın head bölümüne koyarsınız. Sonraki her değişiklik panelden yayınlanır, koda geri dönmezsiniz. Google etiketi kullanan siteler için panel ikinci bir başlangıç parçası verir.",
+        text: "Yaklaşık 70 KB'lik script'i sayfanızın head bölümüne koyarsınız. Sonraki her değişiklik panelden yayınlanır, koda geri dönmezsiniz. Google etiketi kullanan siteler için panel ikinci bir başlangıç parçası verir.",
       },
       {
         title: "Google seçimi anında öğrenir",
@@ -151,6 +167,8 @@ export const tr = {
     ],
     copy: "Kopyala",
     copied: "Kopyalandı",
+    paste: "Şimdi sitenizin <head> bölümüne yapıştırın.",
+    manual: "Kod seçildi. Ctrl+C ile kopyalayın.",
     granted: "izin var",
     denied: "izin yok",
     signals: "Consent Mode sinyalleri",
@@ -166,13 +184,12 @@ export const tr = {
       { place: "Kaliforniya", law: "CCPA / CPRA", mode: "İtiraz hakkı", text: "Çerezler çalışır, ziyaretçi verisinin satılmasına ve paylaşılmasına itiraz edebilir." },
       { place: "Diğer bölgeler", law: "Sizin seçiminiz", mode: "Bilgilendirme", text: "Yalnızca bilgi bandı gösterir ya da pencereyi tamamen kapatırsınız." },
     ],
-    back: "Önceki bölgeler",
-    next: "Sonraki bölgeler",
     hint: "Bölge kuralları, yatay kaydırılabilir liste",
   },
   records: {
     title: "Kim neye izin verdi, kayıtlı",
-    text: "Her seçim zamanı, bölgesi ve kategorileriyle saklanır. Ziyaretçi sorduğunda onay numarasıyla bulur, denetimde izin makbuzunu verirsiniz. Bir kaydı seçin, makbuzu açılsın.",
+    text: "Her seçim zamanı, bölgesi ve kategorileriyle saklanır. Ziyaretçi sorduğunda onay numarasıyla bulur, denetimde izin makbuzunu verirsiniz.",
+    alt: "Rıza Kayıtları ekranı: zaman, ziyaretçi, bölge, durum ve kabul edilen kategoriler listeleniyor",
     note: "Panel örneklerindeki veriler temsilidir.",
     demo: {
       label: "Rıza Kayıtları, denenebilir örnek",
@@ -189,6 +206,14 @@ export const tr = {
       refused: "izin verilmedi",
     },
     kinds: ["Zorunlu", "İşlevsellik", "Analitik", "Reklam"],
+  },
+  go: {
+    demo: "Özellikler sayfasında deneyin",
+    more: "Ayrıntısını görün",
+  },
+  whatsapp: {
+    label: "WhatsApp'tan yazın",
+    message: "Merhaba, UCookie sitesinden iletişim kuruyorum.",
   },
   customers: {
     title: "Çerez iznini bize bırakanlar",
@@ -239,6 +264,20 @@ export const tr = {
             ],
           },
           {
+            q: "KVKK'da açık rıza ne demektir?",
+            a: [
+              "Açık rıza, ziyaretçinin neye izin verdiğini bilerek ve baskı altında kalmadan verdiği onaydır. Kanun üç koşul arar: belirli bir konu, önceden bilgilendirme ve özgür irade. Çerezde bu, her amaç için ayrı seçim sunmak ve seçim yapılana kadar beklemek anlamına gelir.",
+            ],
+            quote: { text: "Belirli bir konuya ilişkin, bilgilendirilmeye dayanan ve özgür iradeyle açıklanan rıza", by: "6698 sayılı Kanun, madde 3/1-a", url: "https://www.kvkk.gov.tr/Icerik/2037/Acik-Riza-Alirken-Dikkat-Edilecek-Hususlar" },
+          },
+          {
+            q: "GDPR'a aykırı çerez kullanmanın cezası ne kadar?",
+            a: [
+              "GDPR'ın 83. maddesi, rıza koşullarına aykırılık için 20 milyon avroya ya da şirketin bir önceki yılki dünya çapındaki cirosunun %4'üne kadar idari para cezası öngörür. Hangisi yüksekse üst sınır odur. Ceza tutarını ihlalin ağırlığına ve süresine göre ülkenin denetim kurumu belirler.",
+            ],
+            quote: { text: "Sessizlik, önceden işaretlenmiş kutular ya da hareketsizlik rıza sayılmaz.", by: "GDPR, gerekçe 32 (çeviri bize ait)", url: "https://gdpr-info.eu/recitals/no-32/" },
+          },
+          {
             q: "GDPR Türkiye'deki bir siteyi etkiler mi?",
             a: [
               "Etkileyebilir. GDPR, Avrupa Birliği'ndeki kişilere mal veya hizmet sunan ya da onların davranışını izleyen siteleri, şirket AB dışında olsa bile kapsar. AB'ye satış yapan bir Türk e-ticaret sitesi hem KVKK'ya hem GDPR'a uymak durumunda kalabilir.",
@@ -265,6 +304,12 @@ export const tr = {
             q: "UCookie nasıl kurulur?",
             a: [
               "Panelde sitenizi ekler ve alan adının size ait olduğunu doğrularsınız. Ardından panelin verdiği script satırını sayfanızın head bölümüne yapıştırırsınız. Banner Stüdyo'da pencereyi düzenleyip Yayınla dediğinizde izin penceresi sitenizde görünür.",
+            ],
+          },
+          {
+            q: "UCookie sitemi yavaşlatır mı?",
+            a: [
+              "UCookie'nin script'i sıkıştırılmış hâliyle yaklaşık 70 KB'dir ve defer ile yüklenir. Tarayıcı dosyayı arka planda indirir, sayfanın çizilmesi bunu beklemez. Ziyaretçi izin vermediği sürece bağladığınız analitik ve reklam script'leri de çalışmaz.",
             ],
           },
           {
@@ -296,11 +341,11 @@ export const tr = {
       "Hizmet, perakende, enerji, inşaat, eğitim, havacılık, turizm, tekstil ve otomotiv gibi alanlarda yüzlerce yazılım projesi tamamladık.",
     ],
     link: "Uzman CRM'i tanıyın",
-    pageTitle: "Çerezin arkasındaki ekip",
+    pageTitle: "Çerezin arkasındaki şirket",
     facts: [
       { n: "2011", t: "kuruluş yılı" },
-      { n: "600+", t: "tamamlanan proje" },
-      { n: "20+", t: "yıllık sektör deneyimi" },
+      { n: "700+", t: "tamamlanan proje" },
+      { n: "15+", t: "yıllık sektör deneyimi" },
       { n: "30+", t: "kişilik uzman kadro" },
     ],
     blocks: [
@@ -311,7 +356,7 @@ export const tr = {
   },
   contact: {
     title: "Sitenize birlikte bakalım",
-    text: "Alan adınızı yazın, UCookie'nin sitenizde nasıl duracağını bir görüşmede gösterelim.",
+    text: "Sorunuzu yazın. Web sitenizi de eklerseniz UCookie'nin orada nasıl duracağını görüşmede gösteririz.",
     pageTitle: "Bizimle iletişime geçin",
     name: "Ad soyad",
     email: "E-posta",
@@ -328,10 +373,24 @@ export const tr = {
     support: "Destek",
     mail: "E-posta",
     address: "Adres",
+    map: "Yol tarifi alın",
+    privacy: ["Bilgilerinizi nasıl işlediğimizi ", "Gizlilik Politikası", " anlatır."],
   },
   features: {
     title: "UCookie'nin yaptığı her iş",
     text: "Siteyi panele eklemekten izin kaydını dışa aktarmaya kadar, sırasıyla.",
+    specs: {
+      title: "Teknik özet",
+      items: [
+        ["Kurulum", "Head bölümüne tek satır script. Google etiketi kullanan sitede panelin verdiği ikinci başlangıç parçası."],
+        ["Script boyutu", "Yaklaşık 70 KB (sıkıştırılmış). Defer ile yüklenir."],
+        ["Site altyapısı", "Head bölümüne kod ekleyebildiğiniz her site."],
+        ["Google", "Consent Mode v2, temel ve gelişmiş mod."],
+        ["Diğer etiketler", "Bir kategoriye bağlanır, izin verilene kadar çalışmaz."],
+        ["Bölge davranışı", "Önce izin, itiraz hakkı, bilgilendirme ya da kapalı."],
+        ["Veri aktarımı", "Webhook, API anahtarı ve dışa aktarma. Çerez listesi CSV ile yüklenir."],
+      ],
+    },
     groups: [
       {
         id: "bul",
@@ -375,12 +434,34 @@ export const tr = {
       },
     ],
   },
+  cookies: {
+    title: "Çerez politikası",
+    text: "Bu sayfa, ucookie.com.tr adresindeki sitenin kullandığı çerezleri anlatır. UCookie'yi kendi sitesinde kullanan kurumların çerezleri o kurumların politikasında yer alır.",
+    none: "Bu sitede analitik ya da reklam çerezi kullanmıyoruz.",
+    table: "Kullandığımız çerezler",
+    columns: ["Çerez", "Ne için", "Süre"],
+    rows: [
+      ["uzmanChatBot_…", "Canlı sohbette sizi aynı kişi olarak tanır. Sohbet düğmesi yüklenince yazılır.", "400 gün"],
+      ["started_chat_…", "Görüşmeyi başlattığınızı hatırlar.", "1 gün"],
+      ["spinocial_messages_…", "Sayfayı yenilediğinizde son mesajlarınızı gösterir.", "1 gün"],
+      ["spinocial_form_submitted_…", "Sohbet öncesi formu doldurduğunuzu hatırlar.", "400 gün"],
+    ],
+    blocks: [
+      { title: "Nasıl silersiniz?", text: "Tarayıcınızın ayarlarından bu siteye ait çerezleri silebilir ya da engelleyebilirsiniz. Site çalışmaya devam eder, canlı sohbet sizi yeni ziyaretçi sayar." },
+      { title: "Verinin sahibi", text: "Siteyi ve canlı sohbeti Uzman CRM işletir. Kişisel verilerinizin nasıl işlendiği Gizlilik Politikası'nda anlatılır." },
+    ],
+    privacy: "Gizlilik Politikası",
+    ask: "Sorunuz varsa yazın:",
+  },
   footer: {
     text: "KVKK ve GDPR için çerez yönetim platformu.",
     product: "Ürün",
     company: "Şirket",
     contact: "İletişim",
     made: "Bir Uzman CRM ürünüdür.",
+    support: "Destek",
+    privacy: "Gizlilik politikası",
+    legal: "Yasal",
   },
   notFound: {
     title: "Bu sayfa yenmiş",

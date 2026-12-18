@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/lib/content.tr";
-import { COMPANY, type Lang } from "@/lib/site";
+import { COMPANY, PRIVACY, type Lang } from "@/lib/site";
 
 type Status = "idle" | "sending" | "ok" | "fail";
 type Required = "name" | "email" | "message";
@@ -87,6 +87,7 @@ export const ContactForm = ({ text, lang }: { text: Content["contact"]; lang: La
         {error("message")}
       </div>
       <input className="trap" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <p className="field-wide contact-privacy">{text.privacy[0]}<a className="text-link" href={PRIVACY[lang]} target="_blank" rel="noopener">{text.privacy[1]}</a>{text.privacy[2]}</p>
       <div className="field-wide contact-send">
         <button className="button" type="submit" aria-disabled={status === "sending"}>{status === "sending" ? text.sending : text.send}</button>
         <p role="status">
