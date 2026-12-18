@@ -1,0 +1,392 @@
+export const tr = {
+  meta: {
+    home: {
+      title: "UCookie | KVKK ve GDPR için çerez yönetimi",
+      description:
+        "UCookie sitenizdeki çerezleri tarar, ziyaretçiden izin ister, seçimi uygular ve kaydını saklar. KVKK, GDPR ve Google Consent Mode v2 için.",
+    },
+    features: {
+      title: "Özellikler: tarama, banner ve izin kaydı | UCookie",
+      description:
+        "Çerez tarayıcı, Banner Stüdyo, coğrafi kurallar, Google Consent Mode v2, izin kayıtları ve çerez politikası sayfası. UCookie'nin yaptığı her iş.",
+    },
+    faq: {
+      title: "Çerez nedir, KVKK ne ister? | UCookie",
+      description:
+        "Çerez nedir, türleri nelerdir, hangileri için açık rıza gerekir, reddet düğmesi gerekir mi? Çerez izni hakkında sorular ve yanıtları.",
+    },
+    customers: {
+      title: "Referanslar | UCookie",
+      description:
+        "IKEA, Türk Eğitim Vakfı, İKSV, Ramsey, Carter's ve Slazenger gibi kurumların çerez izni UCookie ile yönetiliyor.",
+    },
+    about: {
+      title: "Hakkımızda | UCookie, bir Uzman CRM ürünü",
+      description:
+        "UCookie, 2011'de kurulan Uzman CRM'in çerez yönetimi ürünüdür. Deneyimimiz, misyonumuz ve değerlerimiz.",
+    },
+    contact: {
+      title: "Demo ve iletişim | UCookie",
+      description:
+        "UCookie demosu isteyin ya da sorunuzu yazın. Telefon: +90 216 642 53 88. Adres: Ümraniye, İstanbul.",
+    },
+  },
+  nav: {
+    features: "Özellikler",
+    customers: "Referanslar",
+    faq: "Merak edilenler",
+    about: "Hakkımızda",
+    contact: "İletişim",
+    demo: "Demo isteyin",
+    menu: "Menü",
+    close: "Kapat",
+    skip: "İçeriğe geç",
+    other: "English",
+    otherShort: "EN",
+    main: "Ana menü",
+  },
+  hero: {
+    title: ["Çerez yönetimi,", "damlasına kadar"],
+    lead: "UCookie sitenizdeki çerezleri bulur, ziyaretçinizden izin ister, yanıtı uygular ve kaydını saklar. KVKK ve GDPR için.",
+    cta: "Demo isteyin",
+    more: "Neler yaptığını görün",
+    card: {
+      title: "Bu kurabiyenin damlaları sizin",
+      text: "Zorunlu olanlar kalır. Gerisine siz karar verin.",
+      necessary: "Zorunlu",
+      functional: "İşlevsellik",
+      analytics: "Analitik",
+      ads: "Reklam",
+      accept: "Tümünü kabul et",
+      reject: "Tümünü reddet",
+      label: "Örnek çerez izni penceresi",
+    },
+  },
+  what: {
+    title: "UCookie ne yapar?",
+    text: "UCookie, web sitelerinin çerez iznini yöneten bir platformdur. Siteyi tarayıp çerezleri listeler, ziyaretçiye izin penceresini gösterir, izin verilmeyen kategorileri çalıştırmaz ve her seçimi kanıt olarak saklar.",
+  },
+  film: {
+    label: "UCookie tanıtım filmi",
+    play: "Filmi izleyin",
+    time: "52 sn",
+    note: "",
+  },
+  studio: {
+    title: "Pencereyi markanıza uydurun",
+    text: "Buradan deneyin: başlığı yazın, rengi ya da temayı değiştirin. Banner Stüdyo'da önizleme siz yazarken güncellenir, yayınlamak için koda dokunmazsınız.",
+    demo: {
+      label: "Banner Stüdyo, denenebilir örnek",
+      name: "Banner Stüdyo",
+      live: "Yayındaki sürüm",
+      draft: "Yayınlanmamış değişiklik",
+      publish: "Yayınla",
+      published: "Yayında",
+      titleLabel: "Pencere başlığı",
+      title: "Çerez kullanıyoruz",
+      body: "Deneyiminizi iyileştirmek için analitik ve reklam çerezleri kullanıyoruz.",
+      colorLabel: "Marka rengi",
+      themeLabel: "Tema",
+      themes: { minimal: "Minimal", round: "Yuvarlak", sharp: "Keskin", dark: "Koyu" },
+      deviceLabel: "Önizleme",
+      devices: { desktop: "Masaüstü", mobile: "Mobil" },
+      accept: "Kabul et",
+      reject: "Reddet",
+      manage: "Tercihler",
+    },
+    colors: ["Lacivert", "Çam yeşili", "Nar", "Kakao"],
+  },
+  forms: {
+    title: "İki biçim, sizin renginiz",
+    swatch: "Düğme rengi",
+    colors: ["Kakao", "Lacivert", "Çam yeşili", "Nar"],
+    banner: {
+      title: "Çerez kullanıyoruz",
+      text: "Zorunlu çerezlerin yanında analitik ve reklam çerezleri kullanıyoruz. Hangilerine izin vereceğinizi siz seçin.",
+      accept: "Kabul et",
+      reject: "Reddet",
+      manage: "Tercihler",
+    },
+    box: {
+      name: "Kutu",
+      text: "Ekranın köşesinde durur, sayfayı kapatmaz. Telefonda alta yerleşir. Uzun metni ve üç düğmeyi rahat taşır.",
+    },
+    bar: {
+      name: "Çubuk",
+      text: "Sayfanın altı boyunca uzanır. Metin solda, düğmeler sağda kalır. Kısa metinli sitelerde daha sakin durur.",
+    },
+  },
+  scan: {
+    title: "Önce sitenizde ne var, onu görün",
+    text: "Tarayıcı sayfalarınızı gezer, çerezleri sağlayıcısı ve saklama süresiyle listeler. Tek tıkla kategorilere ayırır, isterseniz elle düzeltirsiniz. Haftalık taramayı açarsanız yeni eklenen çerez de gözden kaçmaz.",
+    demo: {
+      label: "Çerez Tarayıcı, denenebilir örnek",
+      name: "Çerez Tarayıcı",
+      sort: "Otomatik kategorile",
+      scanning: "Taranıyor",
+      again: "Yeniden tara",
+      tally: ["Bulunan", "Kategorili", "Bekleyen"],
+      columns: ["Çerez", "Sağlayıcı", "Saklama", "Kategori"],
+      own: "Siteniz",
+      life: { "2y": "2 yıl", "1y": "1 yıl", "13m": "13 ay", "3m": "3 ay", "14d": "14 gün", session: "Oturum" },
+      waiting: "Bekliyor",
+      change: "Kategoriyi değiştir",
+    },
+  },
+  connect: {
+    title: "Sitenize tek satırla girer",
+    items: [
+      {
+        title: "Kodu bir kez eklersiniz",
+        text: "Script'i sayfanızın head bölümüne koyarsınız. Sonraki her değişiklik panelden yayınlanır, koda geri dönmezsiniz. Google etiketi kullanan siteler için panel ikinci bir başlangıç parçası verir.",
+      },
+      {
+        title: "Google seçimi anında öğrenir",
+        text: "Google Consent Mode v2 yerleşiktir. Ziyaretçi seçim yapana kadar reklam ve analiz sinyalleri kapalı gider, seçimden sonra güncellenir. Buradaki değerler, sayfanın başındaki kurabiyede yaptığınız seçimi gösterir.",
+      },
+      {
+        title: "İzinsiz script çalışmaz",
+        text: "Google dışındaki etiketleri bir kategoriye bağlarsınız. Ziyaretçi o kategoriye izin verene kadar tarayıcı script'i çalıştırmaz.",
+      },
+    ],
+    copy: "Kopyala",
+    copied: "Kopyalandı",
+    granted: "izin var",
+    denied: "izin yok",
+    signals: "Consent Mode sinyalleri",
+  },
+  regions: {
+    title: "Her ülkeye kendi kuralı",
+    text: "Ziyaretçinin bölgesine göre pencerenin davranışını ve dilini siz belirlersiniz. Kurallar yukarıdan aşağıya okunur, ilk eşleşen uygulanır.",
+    items: [
+      { place: "Türkiye", law: "KVKK", mode: "Önce izin", text: "Ziyaretçi kabul etmeden analitik ve reklam çerezi çalışmaz." },
+      { place: "Avrupa Birliği", law: "GDPR", mode: "Önce izin", text: "İsteğe bağlı her kategori kapalı başlar. Reddetmek, kabul etmek kadar kolaydır." },
+      { place: "Birleşik Krallık", law: "UK GDPR", mode: "Önce izin", text: "AB ile aynı davranış, ayrı kural. Dilini İngilizceye bağlayabilirsiniz." },
+      { place: "Brezilya", law: "LGPD", mode: "Önce izin", text: "Portekizce metinle açılır, seçim yapılana kadar bekler." },
+      { place: "Kaliforniya", law: "CCPA / CPRA", mode: "İtiraz hakkı", text: "Çerezler çalışır, ziyaretçi verisinin satılmasına ve paylaşılmasına itiraz edebilir." },
+      { place: "Diğer bölgeler", law: "Sizin seçiminiz", mode: "Bilgilendirme", text: "Yalnızca bilgi bandı gösterir ya da pencereyi tamamen kapatırsınız." },
+    ],
+    back: "Önceki bölgeler",
+    next: "Sonraki bölgeler",
+    hint: "Bölge kuralları, yatay kaydırılabilir liste",
+  },
+  records: {
+    title: "Kim neye izin verdi, kayıtlı",
+    text: "Her seçim zamanı, bölgesi ve kategorileriyle saklanır. Ziyaretçi sorduğunda onay numarasıyla bulur, denetimde izin makbuzunu verirsiniz. Bir kaydı seçin, makbuzu açılsın.",
+    note: "Panel örneklerindeki veriler temsilidir.",
+    demo: {
+      label: "Rıza Kayıtları, denenebilir örnek",
+      name: "Rıza Kayıtları",
+      search: "Onay no ya da ülke",
+      none: "Bu aramayla eşleşen kayıt yok.",
+      states: ["Tümü kabul", "Kısmi", "Yalnızca zorunlu"],
+      receipt: "İzin makbuzu",
+      day: "18.12.2026",
+      fields: { visitor: "Onay no", time: "Zaman", law: "Yasa", source: "Toplama noktası", basis: "Yasal dayanak" },
+      sources: ["İzin penceresi", "Tercihler"],
+      basis: "Açık rıza",
+      given: "izin verildi",
+      refused: "izin verilmedi",
+    },
+    kinds: ["Zorunlu", "İşlevsellik", "Analitik", "Reklam"],
+  },
+  customers: {
+    title: "Çerez iznini bize bırakanlar",
+    link: "Tüm referanslar",
+    pageTitle: "Referanslarımız",
+    pageText: "Perakendeden eğitime, kültür sanattan lojistiğe farklı alanlarda çalışan kurumlar çerez iznini UCookie ile yönetiyor.",
+  },
+  faq: {
+    title: "Merak edilenler",
+    link: "Tüm sorular",
+    pageTitle: "Çerezler hakkında merak edilenler",
+    pageText: "Çerezin ne olduğu, hangi çerez için izin gerektiği ve UCookie'nin bu işi nasıl yürüttüğü.",
+    groups: [
+      {
+        title: "Çerezler",
+        items: [
+          {
+            q: "Çerez nedir?",
+            a: [
+              "Çerez (cookie), ziyaret ettiğiniz internet sitesinin tarayıcınıza kaydettiği küçük bilgi dosyasıdır. Bazı çerezler sitenin çalışması için gereklidir. Bazıları dil tercihi veya konum gibi bilgileri hatırlar, bazıları da ziyaretçi davranışını ölçer ya da reklam gösterir.",
+              "Çerezler kullanım amacına, saklanma süresine ve kaynağına göre sınıflandırılır.",
+            ],
+          },
+          {
+            q: "Çerez türleri nelerdir?",
+            a: [
+              "Çerezler saklanma süresine göre ikiye ayrılır. Geçici çerezler (oturum çerezleri) tarayıcı penceresi kapanınca silinir. Kalıcı çerezler, geçerlilik süresi dolana ya da siz silene kadar cihazınızda kalır ve her ziyarette yeniden okunur.",
+              "Kaynağına göre de iki tür vardır. Birinci taraf çerezi ziyaret ettiğiniz site koyar. Üçüncü taraf çerezi Google veya Meta gibi başka bir şirketin alan adından gelir.",
+            ],
+          },
+          {
+            q: "Çerezler ne işe yarar?",
+            a: [
+              "Çerezler dört amaçla kullanılır. Zorunlu çerezler oturum açma, form doldurma ve gizlilik tercihini hatırlama gibi işleri yürütür. İşlevsellik çerezleri dil gibi tercihlerinizi hatırlar.",
+              "Performans çerezleri ziyaretçilerin siteyi nasıl kullandığını istatistik olarak ölçer. Reklam ve hedefleme çerezleri tarayıcı alışkanlıklarınızı izler, ilgi alanınıza göre reklam gösterilmesini sağlar.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Yasal zorunluluklar",
+        items: [
+          {
+            q: "KVKK'ya göre çerez için izin almak zorunlu mu?",
+            a: [
+              "Analitik ve reklam gibi zorunlu olmayan çerezler kişisel veri işliyorsa, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 5. maddesi uyarınca kural olarak ziyaretçinin açık rızası gerekir. Sitenin çalışması için kesinlikle gerekli çerezler rıza gerektirmeden kullanılabilir, yine de ziyaretçiyi bunlar hakkında bilgilendirmeniz beklenir.",
+              "Kişisel Verileri Koruma Kurumu, konuyu 2022'de yayımladığı Çerez Uygulamaları Hakkında Rehber'de ayrıntılı anlatır.",
+            ],
+          },
+          {
+            q: "GDPR Türkiye'deki bir siteyi etkiler mi?",
+            a: [
+              "Etkileyebilir. GDPR, Avrupa Birliği'ndeki kişilere mal veya hizmet sunan ya da onların davranışını izleyen siteleri, şirket AB dışında olsa bile kapsar. AB'ye satış yapan bir Türk e-ticaret sitesi hem KVKK'ya hem GDPR'a uymak durumunda kalabilir.",
+            ],
+          },
+          {
+            q: "“Reddet” düğmesi göstermek gerekir mi?",
+            a: [
+              "Açık rızanın özgür iradeyle verilmiş sayılması için reddetmenin kabul etmek kadar kolay olması beklenir. UCookie'de kabul ve reddet düğmeleri aynı katmanda durur. Özel stil yazsanız bile bu iki düğme gizlenemez.",
+            ],
+          },
+          {
+            q: "UCookie kullanmak sitemi yasalara uygun hale getirir mi?",
+            a: [
+              "UCookie izin toplama, uygulama ve kayıt tutma işini yürütür. Hangi çerezin hangi kategoriye gireceği, aydınlatma metniniz ve veri işleme süreçleriniz sizin sorumluluğunuzda kalır. Bu konuda hukuk danışmanınızla çalışmanızı öneririz.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "UCookie",
+        items: [
+          {
+            q: "UCookie nasıl kurulur?",
+            a: [
+              "Panelde sitenizi ekler ve alan adının size ait olduğunu doğrularsınız. Ardından panelin verdiği script satırını sayfanızın head bölümüne yapıştırırsınız. Banner Stüdyo'da pencereyi düzenleyip Yayınla dediğinizde izin penceresi sitenizde görünür.",
+            ],
+          },
+          {
+            q: "Google Consent Mode v2 destekleniyor mu?",
+            a: [
+              "Evet. UCookie, Google Consent Mode v2 sinyallerini kendisi gönderir. Başlangıçta ad_storage, ad_user_data, ad_personalization ve analytics_storage kapalıdır. Ziyaretçinin seçiminden sonra UCookie bu sinyalleri kategoriye göre günceller.",
+            ],
+          },
+          {
+            q: "Ziyaretçi seçimini sonradan değiştirebilir mi?",
+            a: [
+              "Evet. Sitenizin altına bir çerez tercihleri bağlantısı koyarsınız, ziyaretçi bu bağlantıyla pencereyi yeniden açıp seçimini değiştirir. Yeni seçim ayrı bir kayıt olarak saklanır.",
+            ],
+          },
+          {
+            q: "İzin kayıtlarına nasıl ulaşırım?",
+            a: [
+              "Kayıtları panelden zaman, bölge, durum ve kaynağa göre süzer, onay numarasıyla tek bir ziyaretçiyi bulursunuz. Her kayıt için izin makbuzu açılır ve kayıtlar dışa aktarılabilir.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  about: {
+    title: "Arkasında Uzman CRM var",
+    text: [
+      "UCookie bir Uzman CRM ürünüdür. Uzman CRM, kurumların ihtiyaçlarına göre sektörel çözümler üreten, 2011'de kurulmuş bir teknoloji firmasıdır.",
+      "Hizmet, perakende, enerji, inşaat, eğitim, havacılık, turizm, tekstil ve otomotiv gibi alanlarda yüzlerce yazılım projesi tamamladık.",
+    ],
+    link: "Uzman CRM'i tanıyın",
+    pageTitle: "Çerezin arkasındaki ekip",
+    facts: [
+      { n: "2011", t: "kuruluş yılı" },
+      { n: "600+", t: "tamamlanan proje" },
+      { n: "20+", t: "yıllık sektör deneyimi" },
+      { n: "30+", t: "kişilik uzman kadro" },
+    ],
+    blocks: [
+      { title: "Misyonumuz", text: "Bütün projelerde etkin, hızlı ve verimli çözümler geliştirmek. Güncel teknolojiyi deneyimli kadromuzla projelere taşımak ve müşterilerimize uzun süre destek vermek." },
+      { title: "Vizyonumuz", text: "CRM ve iş çözümlerinde Türkiye'de ve dünyada saygın, istikrarlı ve gelişen bir kurum olmak." },
+      { title: "Değerlerimiz", text: "Sürekli öğrenir, öğrendiğimizi uygularız. Ticarette iş ahlakını önde tutarız. Kararlarımızı müşterinin ihtiyacına göre alırız." },
+    ],
+  },
+  contact: {
+    title: "Sitenize birlikte bakalım",
+    text: "Alan adınızı yazın, UCookie'nin sitenizde nasıl duracağını bir görüşmede gösterelim.",
+    pageTitle: "Bizimle iletişime geçin",
+    name: "Ad soyad",
+    email: "E-posta",
+    phone: "Telefon (isteğe bağlı)",
+    site: "Web siteniz (isteğe bağlı)",
+    message: "Mesajınız",
+    send: "Talebi gönder",
+    sending: "Gönderiliyor",
+    ok: "Talebiniz ulaştı. Yazdığınız e-posta adresinden size döneceğiz.",
+    fail: "Form şu an gönderilemedi. Talebinizi e-postayla iletebilirsiniz:",
+    mailSubject: "UCookie demo talebi",
+    errors: { name: "Adınızı yazın", email: "Geçerli bir e-posta yazın, örneğin ad@firma.com", message: "Kısaca ne istediğinizi yazın" },
+    call: "Telefon",
+    support: "Destek",
+    mail: "E-posta",
+    address: "Adres",
+  },
+  features: {
+    title: "UCookie'nin yaptığı her iş",
+    text: "Siteyi panele eklemekten izin kaydını dışa aktarmaya kadar, sırasıyla.",
+    groups: [
+      {
+        id: "bul",
+        title: "Bulur",
+        text: "Sitenizdeki çerezleri listeler, hangisinin ne için çalıştığını gösterir.",
+        items: [
+          ["Çerez tarayıcı", "Sayfaları gezer. Çerezin adını, alan adını, sağlayıcısını ve saklama süresini çıkarır. İzin verilmeden çalışan çerezleri ayrıca işaretler."],
+          ["Otomatik kategorileme", "Bilinen çerezleri zorunlu, işlevsellik, analitik ve reklam kategorilerine ayırır. Kalanlar sizin kararınız için kuyrukta bekler."],
+          ["Elle ve toplu ekleme", "Tarayıcının göremediği çerezi elle eklersiniz. Elinizde liste varsa CSV ile toplu yüklersiniz."],
+        ],
+      },
+      {
+        id: "sor",
+        title: "Sorar",
+        text: "İzin penceresini markanıza, ziyaretçinin diline ve bölgesine göre gösterir.",
+        items: [
+          ["Banner Stüdyo", "Metin, renk, yazı tipi, logo, düzen ve konum canlı önizlemeyle değişir. Hazır temalarla başlayabilirsiniz."],
+          ["Çok dil", "Her dil için ayrı metin girersiniz. Pencere ziyaretçinin bölgesine bağladığınız dilde açılır."],
+          ["Coğrafi kurallar", "Bölgeye göre önce izin, itiraz hakkı, bilgilendirme ya da kapalı davranışını seçersiniz."],
+        ],
+      },
+      {
+        id: "uygula",
+        title: "Uygular",
+        text: "Seçimi siteye ve bağlı araçlara iletir.",
+        items: [
+          ["Google Consent Mode v2", "Sinyaller kapalı başlar, seçimden sonra kategoriye göre güncellenir. Temel ve gelişmiş mod desteklenir."],
+          ["Script engelleme", "Kategoriye bağlanan script, ziyaretçi izin verene kadar çalışmaz."],
+          ["Webhook ve API", "Yeni izinleri kendi sisteminize iletir, verinize API anahtarıyla erişirsiniz."],
+        ],
+      },
+      {
+        id: "sakla",
+        title: "Saklar",
+        text: "Her seçimi sonradan gösterebileceğiniz bir kayda dönüştürür.",
+        items: [
+          ["İzin kayıtları", "Zaman, bölge, durum ve kabul edilen kategoriler listelenir. Onay numarasıyla aranır, dışa aktarılır."],
+          ["İzin makbuzu", "Tek bir izin için veri sorumlusu, yasal dayanak ve doğrulama kodu içeren belge üretir."],
+          ["Çerez politikası sayfası", "Politikanızı çerez listenizden oluşturur. Sürümleri saklar, bağlantı ya da iframe olarak sitenize eklenir."],
+        ],
+      },
+    ],
+  },
+  footer: {
+    text: "KVKK ve GDPR için çerez yönetim platformu.",
+    product: "Ürün",
+    company: "Şirket",
+    contact: "İletişim",
+    made: "Bir Uzman CRM ürünüdür.",
+  },
+  notFound: {
+    title: "Bu sayfa yenmiş",
+    text: "Aradığınız adres taşınmış ya da hiç olmamış.",
+    link: "Ana sayfaya dönün",
+  },
+};
+
+export type Content = typeof tr;

@@ -1,0 +1,56 @@
+"use client";
+
+import Image from "next/image";
+import { useState, type CSSProperties } from "react";
+import type { Lang } from "@/lib/site";
+
+type Shot = { id: string; label: string; alt: string };
+
+const FOCUS: Record<string, string> = { metin: "0%", renk: "0%", tema: "0%", mobil: "88%", "tarama-once": "0%", "tarama-sonra": "0%", kayitlar: "0%", makbuz: "50%" };
+
+export const Shots = ({ shots, lang, label, sizes }: { shots: Shot[]; lang: Lang; label: string; sizes: string }) => {
+  const [active, setActive] = useState(0);
+  const [seen, setSeen] = useState([0]);
+  const prepare = (index: number) => setSeen((list) => (list.includes(index) ? list : [...list, index]));
+
+  return (
+    <div className="shots" onPointerEnter={() => setSeen(shots.map((_, index) => index))}>
+      <div className="shots-frame">
+        {shots.map((shot, index) =>
+          seen.includes(index) ? (
+            <Image
+              key={shot.id}
+              src={`/ekran/${lang}/${shot.id}.webp`}
+              alt={shot.alt}
+              width={3090}
+              height={2190}
+              sizes={sizes}
+              quality={82}
+              data-active={index === active}
+              aria-hidden={index !== active}
+              style={{ "--focus": FOCUS[shot.id] ?? "0%" } as CSSProperties}
+            />
+          ) : null,
+        )}
+      </div>
+      <div className="switcher-track">
+        <div className="switcher" role="group" aria-label={label}>
+          {shots.map((shot, index) => (
+            <button
+              key={shot.id}
+              type="button"
+              aria-pressed={index === active}
+              onFocus={() => prepare(index)}
+              onClick={() => {
+                prepare(index);
+                setActive(index);
+              }}
+            >
+              {shot.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
