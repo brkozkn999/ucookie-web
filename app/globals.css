@@ -2222,38 +2222,34 @@ html:has(.menu[open]) {
 
 .about {
   display: grid;
-  gap: 2.5rem var(--col);
+  justify-items: start;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid var(--line);
 }
 
-.about-text {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 1.25rem;
+.about h2 {
+  font-size: 1.25rem;
+}
+
+.about p {
+  max-width: 46ch;
 }
 
 .about .facts {
   grid-template-columns: 1fr 1fr;
-  align-content: center;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+  margin-top: 0.25rem;
 }
 
-.about-text p {
-  max-width: 46ch;
-}
-
-.about-text h2 {
-  margin-bottom: 0.5rem;
+.about .facts dd {
+  font-size: 1.5rem;
 }
 
 .cookie-stack {
   width: min(100%, 22rem);
   height: auto;
-}
-
-@media (min-width: 64em) {
-  .about {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 .contact {
@@ -2271,11 +2267,28 @@ html:has(.menu[open]) {
   .contact {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
+
+  .contact-home {
+    grid-template-rows: auto 1fr;
+    row-gap: 1.75rem;
+  }
+
+  .contact-home .contact-form {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .contact-home .about {
+    align-self: end;
+  }
 }
 
 .contact-form {
   display: grid;
   gap: 1.25rem 1.5rem;
+}
+
+.contact .contact-form {
+  row-gap: 0.75rem;
 }
 
 .field-wide {
@@ -2310,7 +2323,7 @@ html:has(.menu[open]) {
 }
 
 .contact-form textarea {
-  min-height: 7.5rem;
+  min-height: 5rem;
   max-height: 24rem;
 }
 
@@ -3425,7 +3438,7 @@ body.spinocial-lock-scroll .whats {
     .feature > dl > div,
     .form,
     .blocks > *,
-    .facts > div {
+    .facts > div:not(.about *) {
       animation: lift linear both;
       animation-timeline: --group;
       animation-range: entry 0% entry calc(45% + var(--turn, 0) * 12%);

@@ -72,22 +72,20 @@ export const Home = ({ lang }: { lang: Lang }) => {
           </div>
           <Faq items={homeQuestions(lang)} name="sorular" />
         </section>
-        <section className="section about">
-          <div className="about-text">
-            <h2><Words text={text.about.title} /></h2>
-            {text.about.text.map((part) => <p key={part.slice(0, 20)}>{part}</p>)}
-            <Link className="text-link" href={route("about", lang)}>{text.about.link}</Link>
-          </div>
-          <dl className="facts">
-            {text.about.facts.map((fact) => <div key={fact.t}><dt>{fact.t}</dt><dd>{fact.n}</dd></div>)}
-          </dl>
-        </section>
-        <section className="section contact" id="demo">
+        <section className="section contact contact-home" id="demo">
           <div>
             <h2><Words text={text.contact.title} /></h2>
             <p className="lead">{text.contact.text}</p>
           </div>
           <ContactForm text={text.contact} lang={lang} />
+          <div className="about">
+            <h2>{text.about.title}</h2>
+            <p>{text.about.text[0]}</p>
+            <dl className="facts">
+              {text.about.facts.map((fact) => <div key={fact.t}><dt>{fact.t}</dt><dd>{fact.n}</dd></div>)}
+            </dl>
+            <Link className="text-link" href={route("about", lang)}>{text.about.link}</Link>
+          </div>
         </section>
       </PageMotion>
     </>
