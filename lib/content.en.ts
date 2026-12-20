@@ -242,8 +242,12 @@ export const en: Content = {
     kinds: ["Necessary", "Functional", "Analytics", "Advertising"],
   },
   go: {
-    demo: "Try it on the Features page",
-    more: "See the details",
+    studio: "Try the consent banner editor",
+    forms: "See the banner formats",
+    scan: "Try the cookie scan",
+    connect: "See how setup works",
+    regions: "See the rules by region",
+    records: "Try the consent records",
   },
   chat: {
     open: "Open live chat",

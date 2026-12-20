@@ -243,8 +243,12 @@ export const tr = {
     kinds: ["Zorunlu", "İşlevsellik", "Analitik", "Reklam"],
   },
   go: {
-    demo: "Özellikler sayfasında deneyin",
-    more: "Ayrıntısını görün",
+    studio: "Pencere görünümünü deneyin",
+    forms: "Pencere biçimlerini görün",
+    scan: "Çerez taramasını deneyin",
+    connect: "Kurulum ayrıntılarını görün",
+    regions: "Bölge kurallarını görün",
+    records: "İzin kayıtlarını deneyin",
   },
   chat: {
     open: "Canlı sohbeti açın",

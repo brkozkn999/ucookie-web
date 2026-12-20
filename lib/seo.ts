@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { ARTICLE_KEYS, articles, content, homeQuestions } from "./content";
-import { COMPANY, PAGE_KEYS, ROUTES, SITE_URL, UPDATED, absolute, route, type ArticleKey, type Lang, type PageKey } from "./site";
+import { COMPANY, PAGE_KEYS, ROUTES, SHARE_URL, SITE_URL, UPDATED, absolute, route, type ArticleKey, type Lang, type PageKey } from "./site";
 
 const isArticle = (page: PageKey): page is ArticleKey => (ARTICLE_KEYS as PageKey[]).includes(page);
+
+export const languages = (page: PageKey) => ({ tr: absolute(ROUTES[page].tr), en: absolute(ROUTES[page].en), "x-default": absolute(ROUTES[page].tr) });
 
 export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
   const { title, description } = content[lang].meta[page];
   const url = absolute(route(page, lang));
   const { social } = content[lang];
   const home = page === "home";
+  const image = `${SHARE_URL}/og-${lang}.jpg`;
   return {
     title,
     description,
@@ -16,21 +19,18 @@ export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
     publisher: COMPANY.name,
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     formatDetection: { telephone: false },
-    alternates: {
-      canonical: url,
-      languages: { tr: absolute(ROUTES[page].tr), en: absolute(ROUTES[page].en), "x-default": absolute(ROUTES[page].tr) },
-    },
+    ...(!home && { alternates: { canonical: url, languages: languages(page) } }),
     openGraph: {
       type: isArticle(page) ? "article" : "website",
       siteName: "UCookie",
       title: home ? social.title : title,
       description: home ? social.text : description,
-      url,
+      ...(!home && { url }),
       locale: lang === "tr" ? "tr_TR" : "en_US",
       alternateLocale: lang === "tr" ? "en_US" : "tr_TR",
-      images: [{ url: absolute(`/og-${lang}.jpg`), width: 1200, height: 630, alt: content[lang].hero.title.join(" ") }],
+      images: [{ url: image, type: "image/jpeg", width: 1200, height: 630, alt: content[lang].hero.title.join(" ") }],
     },
-    twitter: { card: "summary_large_image", title: home ? social.longTitle : title, description: home ? social.longText : description, images: [absolute(`/og-${lang}.jpg`)] },
+    twitter: { card: "summary_large_image", title: home ? social.longTitle : title, description: home ? social.longText : description, images: [image] },
   };
 };
 
@@ -43,6 +43,7 @@ const organization = {
   "@id": ORG,
   name: COMPANY.name,
   url: COMPANY.url,
+  logo: { "@type": "ImageObject", url: COMPANY.logo, width: 192, height: 192 },
   foundingDate: COMPANY.founded,
   sameAs: [COMPANY.linkedin],
   knowsAbout: ["Cookie consent", "KVKK", "GDPR", "Google Consent Mode v2", "CRM"],
@@ -152,7 +153,7 @@ export const pageSchema = (page: PageKey, lang: Lang) => {
   const { title, description } = content[lang].meta[page];
   const graph: object[] = [
     organization,
-    { "@type": "WebSite", "@id": SITE, url: SITE_URL, name: "UCookie", inLanguage: ["tr", "en"], publisher: { "@id": ORG } },
+    { "@type": "WebSite", "@id": SITE, url: absolute("/"), name: "UCookie", inLanguage: ["tr", "en"], publisher: { "@id": ORG } },
     { "@type": PAGE_TYPE[page], "@id": `${url}#page`, url, name: title, description, inLanguage: lang, dateModified: UPDATED[page], isPartOf: { "@id": SITE }, about: { "@id": APP } },
     software(lang),
   ];

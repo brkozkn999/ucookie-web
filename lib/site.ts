@@ -4,6 +4,8 @@ export type ArticleKey = "guide" | "setup" | "switching" | "shop" | "data";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://ucookie.com.tr").replace(/\/$/, "");
 
+export const SHARE_URL = (process.env.NEXT_PUBLIC_SHARE_URL || "https://ucookie-web.ibrahimberkozkan34.workers.dev").replace(/\/$/, "");
+
 export const ROUTES: Record<PageKey, Record<Lang, string>> = {
   home: { tr: "/", en: "/en" },
   features: { tr: "/ozellikler", en: "/en/features" },
@@ -22,11 +24,12 @@ export const ROUTES: Record<PageKey, Record<Lang, string>> = {
 
 export const PAGE_KEYS = Object.keys(ROUTES) as PageKey[];
 export const route = (page: PageKey, lang: Lang) => ROUTES[page][lang];
-export const absolute = (path: string) => SITE_URL + (path === "/" ? "" : path);
+export const absolute = (path: string) => SITE_URL + path;
 
 export const COMPANY = {
   name: "Uzman CRM",
   url: "https://uzmancrm.com",
+  logo: "https://uzmancrm.com/favicon.png",
   email: "info@uzmancrm.com",
   phone: "+90 216 642 53 88",
   support: "+90 544 411 26 39",
