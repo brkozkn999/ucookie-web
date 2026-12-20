@@ -30,6 +30,36 @@ export const tr = {
       description:
         "ucookie.com.tr hangi çerezleri kullanır, ne kadar saklar ve nasıl silinir. Canlı sohbetin çerezleri ve iletişim bilgileri.",
     },
+    guide: {
+      title: "Çerez izni rehberi: KVKK, GDPR ve Consent Mode | UCookie",
+      description:
+        "Çerez izni nedir, hangi çerezler için gerekir, KVKK ile GDPR nerede ayrılır, cezalar ne kadar? Resmî kaynaklara dayanan rehber.",
+    },
+    scan: {
+      title: "Ücretsiz çerez taraması | UCookie",
+      description:
+        "Site adresini yazın, ana sayfadaki çerezleri ve izne bağlı olmayan analitik ve reklam etiketlerini görün. Sonuç aynı sayfada açılır.",
+    },
+    setup: {
+      title: "Kurulum: WordPress, Shopify, ikas, T-Soft ve GTM | UCookie",
+      description:
+        "UCookie sitenize nasıl eklenir? WordPress, Shopify, ikas, T-Soft ve Google Tag Manager için adımlar ve kurulumdan sonraki kontroller.",
+    },
+    switching: {
+      title: "Çerez yönetim aracı nasıl değiştirilir? | UCookie",
+      description:
+        "Çerez aracını değiştirirken neler taşınır, eski izin kayıtları ne olur, kod hangi sırayla değişir? Ölçüm kesilmeden geçiş için adımlar.",
+    },
+    shop: {
+      title: "E-ticaret sitesinde çerez izni | UCookie",
+      description:
+        "Mağazada hangi çerezler izin ister, izin verilmezse satış ölçümü ne olur, yayından önce ne kontrol edilir? E-ticaret için çerez izni.",
+    },
+    data: {
+      title: "Veri ve güvenlik | UCookie",
+      description:
+        "UCookie izin kaydında hangi bilgileri tutar, IP adresini nasıl kullanır, kayıtlara kim erişir ve verinizi nasıl dışarı alırsınız?",
+    },
     contact: {
       title: "Demo ve iletişim | UCookie",
       description:
@@ -41,10 +71,15 @@ export const tr = {
     text: "Çerezleri bulur, izin ister, seçimi uygular, kaydını saklar.",
     longTitle: "UCookie: KVKK ve GDPR için çerez izni yönetim platformu",
     longText: "UCookie sitenizdeki çerezleri tarar, ziyaretçiden izin ister, seçimi uygular ve kaydını saklar. Google Consent Mode v2 yerleşiktir, kurulum tek satır script'tir.",
-    keywords: ["çerez yönetimi", "çerez izni", "KVKK çerez", "GDPR çerez onayı", "Google Consent Mode v2", "çerez tarayıcı", "izin kaydı", "UCookie"],
   },
   updated: "Son güncelleme:",
   nav: {
+    scan: "Ücretsiz tarama",
+    setup: "Kurulum",
+    switching: "Araç değiştirme",
+    shop: "E-ticarette çerez izni",
+    data: "Veri ve güvenlik",
+    guide: "Çerez izni rehberi",
     cookies: "Çerez politikası",
     features: "Özellikler",
     customers: "Referanslar",
@@ -63,7 +98,7 @@ export const tr = {
     title: ["Çerez yönetimi,", "damlasına kadar"],
     lead: "UCookie sitenizdeki çerezleri bulur, ziyaretçinizden izin ister, yanıtı uygular ve kaydını saklar. KVKK ve GDPR için.",
     cta: "Demo isteyin",
-    more: "Neler yaptığını görün",
+    more: "Sitenizi ücretsiz tarayın",
     card: {
       title: "Bu kurabiyenin damlaları sizin",
       text: "Zorunlu olanlar kalır. Gerisine siz karar verin.",
@@ -78,7 +113,7 @@ export const tr = {
   },
   what: {
     title: "UCookie ne yapar?",
-    text: "UCookie, web sitelerinin çerez iznini yöneten bir platformdur. Siteyi tarayıp çerezleri listeler, ziyaretçiye izin penceresini gösterir, izin verilmeyen kategorileri çalıştırmaz ve her seçimi kanıt olarak saklar.",
+    text: "UCookie, Uzman CRM'in geliştirdiği bir çerez izni yönetim platformudur. Siteyi tarayıp çerezleri listeler, ziyaretçiye izin penceresini gösterir, izin verilmeyen kategorilere bağlı etiketleri çalıştırmaz ve her seçimi kanıt olarak saklar. KVKK, GDPR ve Google Consent Mode v2 ile çalışan siteler için hazırlanmıştır.",
   },
   film: {
     label: "UCookie tanıtım filmi",
@@ -161,8 +196,8 @@ export const tr = {
         text: "Google Consent Mode v2 yerleşiktir. Ziyaretçi seçim yapana kadar reklam ve analiz sinyalleri kapalı gider, seçimden sonra güncellenir. Buradaki değerler, sayfanın başındaki kurabiyede yaptığınız seçimi gösterir.",
       },
       {
-        title: "İzinsiz script çalışmaz",
-        text: "Google dışındaki etiketleri bir kategoriye bağlarsınız. Ziyaretçi o kategoriye izin verene kadar tarayıcı script'i çalıştırmaz.",
+        title: "Bağladığınız script izni bekler",
+        text: "Google dışındaki etiketleri bir kategoriye bağlarsınız. Ziyaretçi o kategoriye izin verene kadar tarayıcı script'i çalıştırmaz. Bağlamadığınız etiket beklemez, bu yüzden kurulumda her etiketi tek tek geçin.",
       },
     ],
     copy: "Kopyala",
@@ -177,7 +212,7 @@ export const tr = {
     title: "Her ülkeye kendi kuralı",
     text: "Ziyaretçinin bölgesine göre pencerenin davranışını ve dilini siz belirlersiniz. Kurallar yukarıdan aşağıya okunur, ilk eşleşen uygulanır.",
     items: [
-      { place: "Türkiye", law: "KVKK", mode: "Önce izin", text: "Ziyaretçi kabul etmeden analitik ve reklam çerezi çalışmaz." },
+      { place: "Türkiye", law: "KVKK", mode: "Önce izin", text: "Kategoriye bağlı analitik ve reklam etiketleri, ziyaretçi kabul edene kadar bekler." },
       { place: "Avrupa Birliği", law: "GDPR", mode: "Önce izin", text: "İsteğe bağlı her kategori kapalı başlar. Reddetmek, kabul etmek kadar kolaydır." },
       { place: "Birleşik Krallık", law: "UK GDPR", mode: "Önce izin", text: "AB ile aynı davranış, ayrı kural. Dilini İngilizceye bağlayabilirsiniz." },
       { place: "Brezilya", law: "LGPD", mode: "Önce izin", text: "Portekizce metinle açılır, seçim yapılana kadar bekler." },
@@ -210,6 +245,11 @@ export const tr = {
   go: {
     demo: "Özellikler sayfasında deneyin",
     more: "Ayrıntısını görün",
+  },
+  chat: {
+    open: "Canlı sohbeti açın",
+    busy: "Sohbet açılıyor",
+    fail: "Sohbet açılamadı. WhatsApp'tan ya da telefonla ulaşın.",
   },
   whatsapp: {
     label: "WhatsApp'tan yazın",
@@ -356,6 +396,7 @@ export const tr = {
   },
   contact: {
     title: "Sitenize birlikte bakalım",
+    scan: "Önce sitenizi tarayın",
     text: "Sorunuzu yazın. Web sitenizi de eklerseniz UCookie'nin orada nasıl duracağını görüşmede gösteririz.",
     pageTitle: "Bizimle iletişime geçin",
     name: "Ad soyad",
@@ -366,6 +407,7 @@ export const tr = {
     send: "Talebi gönder",
     sending: "Gönderiliyor",
     ok: "Talebiniz ulaştı. Yazdığınız e-posta adresinden size döneceğiz.",
+    robot: "Robot doğrulaması tamamlanmadı. Birkaç saniye bekleyip yeniden deneyin.",
     fail: "Form şu an gönderilemedi. Talebinizi e-postayla iletebilirsiniz:",
     mailSubject: "UCookie demo talebi",
     errors: { name: "Adınızı yazın", email: "Geçerli bir e-posta yazın, örneğin ad@firma.com", message: "Kısaca ne istediğinizi yazın" },
@@ -386,7 +428,7 @@ export const tr = {
         ["Script boyutu", "Yaklaşık 70 KB (sıkıştırılmış). Defer ile yüklenir."],
         ["Site altyapısı", "Head bölümüne kod ekleyebildiğiniz her site."],
         ["Google", "Consent Mode v2, temel ve gelişmiş mod."],
-        ["Diğer etiketler", "Bir kategoriye bağlanır, izin verilene kadar çalışmaz."],
+        ["Diğer etiketler", "Siz bir kategoriye bağlarsınız, izin verilene kadar çalışmaz. Bağlanmayan etiket beklemez."],
         ["Bölge davranışı", "Önce izin, itiraz hakkı, bilgilendirme ya da kapalı."],
         ["Veri aktarımı", "Webhook, API anahtarı ve dışa aktarma. Çerez listesi CSV ile yüklenir."],
       ],
@@ -441,7 +483,7 @@ export const tr = {
     table: "Kullandığımız çerezler",
     columns: ["Çerez", "Ne için", "Süre"],
     rows: [
-      ["uzmanChatBot_…", "Canlı sohbette sizi aynı kişi olarak tanır. Sohbet düğmesi yüklenince yazılır.", "400 gün"],
+      ["uzmanChatBot_…", "Canlı sohbette sizi aynı kişi olarak tanır. Siz sohbet düğmesine basmadan yazılmaz.", "400 gün"],
       ["started_chat_…", "Görüşmeyi başlattığınızı hatırlar.", "1 gün"],
       ["spinocial_messages_…", "Sayfayı yenilediğinizde son mesajlarınızı gösterir.", "1 gün"],
       ["spinocial_form_submitted_…", "Sohbet öncesi formu doldurduğunuzu hatırlar.", "400 gün"],
@@ -453,6 +495,121 @@ export const tr = {
     privacy: "Gizlilik Politikası",
     ask: "Sorunuz varsa yazın:",
   },
+  guide: {
+    title: "Çerez izni rehberi",
+    text: "Çerez izninin ne olduğu, hangi çerezler için gerektiği ve siteye nasıl kurulduğu. Her bölüm sorunun yanıtıyla başlar, rakamların kaynağı bölümün altında yazar.",
+    contents: "İçindekiler",
+    sources: "Kaynaklar:",
+    more: "Diğer konular",
+    note: "Bu rehber genel bilgi verir, hukuki görüş yerine geçmez.",
+    link: "Çerez izni rehberini okuyun",
+  },
+  scanner: {
+    title: "Sitenizi ücretsiz tarayın",
+    text: "Formu doldurun. Hangi çerez ve etiketlerin izin beklemediğini birkaç saniyede bu sayfada görün.",
+    label: "Site adresi",
+    placeholder: "siteniz.com",
+    send: "Taramayı başlat",
+    busy: "Taranıyor",
+    privacy: ["Bilgilerinizi bu tarama hakkında size dönmek için kullanırız. Ayrıntılar: ", "Gizlilik Politikası", "."],
+    errors: {
+      site: "Geçerli bir alan adı yazın, örneğin siteniz.com",
+      name: "Adınızı yazın",
+      email: "Geçerli bir e-posta yazın, örneğin ad@firma.com",
+      robot: "Robot doğrulaması tamamlanmadı. Birkaç saniye bekleyip yeniden deneyin.",
+      notfound: "Bu alan adını bulamadık. Yazımını kontrol edin.",
+      refused: "Site otomatik ziyareti kabul etmedi. Tam tarama gerçek tarayıcıyla yapılır.",
+      unreachable: "Siteye ulaşamadık. Biraz sonra yeniden deneyin.",
+      limit: "Kısa sürede çok tarama yaptınız. On dakika sonra yeniden deneyin.",
+    },
+    report: "Tarama raporu",
+    sample: "Örnek rapor",
+    sampleHost: "siteniz.com",
+    found: "{n} öğe izne bağlı görünmüyor.",
+    clean: "İzne bağlanması gereken açık bir öğe görünmedi.",
+    partial: "Etiketler Google Tag Manager'dan geliyor ve içini okuyamadık. Bu sonuç sitenin temiz olduğunu göstermez.",
+    columns: ["Bulunan", "Kategori", "Çerezi ya da süresi", "Durum"],
+    kinds: { necessary: "Zorunlu", functional: "İşlevsellik", analytics: "Analitik", ads: "Reklam", unknown: "Bilinmiyor" },
+    states: { loads: "İzne bağlı görünmüyor", waits: "İzni bekliyor", signals: "Consent Mode sinyali var", unclear: "İzin ayarı okunamadı" },
+    cookieStates: { ok: "İzin gerekmez", wait: "İzni bekliyor", warn: "İzin beklemeden yazılıyor", ask: "Ne işe yaradığına bakın" },
+    script: "Script yazıyor",
+    session: "Oturum",
+    short: "1 günden az",
+    days: "gün",
+    hasConsent: "Sayfada bir izin aracı var. Bazı araçlar etiketleri tarayıcıda durdurur, bu tarama onu göremez.",
+    noConsent: "Sayfada tanıdığımız bir izin aracı bulunamadı.",
+    manager: "Google Tag Manager'daki bilinen etiketler listeye eklendi. Hangi sayfada çalıştıkları burada görünmez.",
+    managerUnread: "Google Tag Manager var, içindeki etiketleri okuyamadık.",
+    limit: "Bu ön taramadır, hukuki değerlendirme yerine geçmez.",
+    copy: "Raporu kopyalayın",
+    copied: "Rapor kopyalandı",
+    copyFail: "Kopyalanamadı",
+    next: {
+      found: { title: "Bunları izne bağlayalım", text: "Görüşmede sitenizin tam taramasını birlikte açar, her etiketi kategorisine bağlarız." },
+      partial: { title: "Tag Manager'ın içine birlikte bakalım", text: "Tam tarama sayfaları gerçek tarayıcıyla açar ve yazılan her çerezi listeler." },
+      clean: { title: "Diğer sayfalarınıza da bakalım", text: "Bu tarama yalnız ana sayfayı okur. Ürün, sepet ve form sayfalarında başka etiketler çalışabilir." },
+      demo: "Tam tarama isteyin",
+      setup: "Kurulum adımlarını görün",
+    },
+    need: {
+      title: "Hangi çerez izin ister?",
+      columns: ["Kategori", "Ne yapar", "Örnek", "İzin"],
+      rows: [
+        ["Zorunlu", "Siteyi çalıştırır", "Oturum, sepet, güvenlik", "Gerekmez"],
+        ["İşlevsellik", "Tercihleri hatırlar", "Dil, video, canlı destek", "Amaca göre değişir"],
+        ["Analitik", "Ziyaretleri ölçer", "Google Analytics, Hotjar", "Gerekir"],
+        ["Reklam", "Reklam gösterir ve ölçer", "Meta Pixel, Google Ads", "Gerekir"],
+      ],
+      note: "Aynı araç iki sitede farklı amaçla çalışabilir. Son karar amaca bakılarak verilir.",
+    },
+    full: {
+      title: "Panel, taramanın bıraktığı yerden devam eder",
+      text: "Bu sayfa neyin izin beklemediğini gösterir. Panel onu düzeltir.",
+      gains: [
+        ["Gerçek tarayıcıyla gezer", "Script'lerin yazdığı çerezleri de gerçek süresiyle bulur."],
+        ["İzinden önce yazılanı yakalar", "Erken yazılan çerez listede işaretlenir."],
+        ["Kategorilere tek tıkla ayırır", "Tanıdıklarını yerleştirir, kalanını siz seçersiniz."],
+        ["Haftada bir yeniden tarar", "Ana sayfanıza eklenen yeni çerez listeye düşer."],
+        ["İzni sorar ve kaydını tutar", "İzin penceresi ve kayıtlar aynı panelde durur."],
+      ],
+      demo: "Demo isteyin",
+      more: "Bütün özellikler",
+      scene: {
+        label: "Paneldeki Çerez Tarayıcı: beş sayfa gezilir, altı çerez bulunur ve tek tıkla kategorilere ayrılır",
+        visited: "sayfa gezildi",
+        cookies: "çerez",
+        waiting: "bekliyor",
+        early: "İzinden önce",
+        pages: ["Ana sayfa", "Ürünler", "Ürün", "Sepet", "İletişim"],
+      },
+    },
+    faqTitle: "Tarama hakkında",
+    faq: [
+      { q: "Çerez taraması ücretli mi?", a: ["Hayır. Bu sayfadaki tarama ücretsizdir, ödeme bilgisi istemez. Sonuç aynı sayfada açılır."] },
+      { q: "Tarama neleri bulur?", a: ["Sunucunun yazdığı çerezleri, sayfa kodundaki ve Google Tag Manager kabınızdaki bilinen analitik ve reklam etiketlerini bulur. İzin aracını ve Google Consent Mode varsayılanını da kontrol eder."] },
+      { q: "Başka bir tarayıcı neden farklı sonuç veriyor?", a: ["Bazı tarayıcılar sayfadaki script'leri çalıştırır ve o an yazılan çerezleri sayar. Bu tarama script çalıştırmaz, etiketi bulur ve genelde yazdığı çerezi gösterir. Çerezlerin tam listesi ve gerçek süreleri için paneldeki tarama gerekir."] },
+      { q: "Sonuç sitemin KVKK'ya uyduğunu gösterir mi?", a: ["Hayır. Sonuç nereye bakmanız gerektiğini gösterir. Uyum, aydınlatma metnine, izin penceresine ve kayıtlara da bağlıdır. Hukuki değerlendirme için danışmanınızla çalışın."] },
+      { q: "Siteyi ne sıklıkla taramak gerekir?", a: ["Yeni bir etiket, eklenti ya da kampanya kodu eklediğinizde tarayın. Değişiklik olmasa da düzenli aralıklarla tekrarlamak iyi olur. UCookie panelinde haftalık otomatik taramayı açabilirsiniz."] },
+      { q: "İletişim bilgimi neden istiyorsunuz?", a: ["Çıkan sonuç hakkında size dönebilmek için. Adınız, e-postanız, yazdıysanız telefonunuz, site adresiniz ve bulunan etiketler ekibimize iletilir. Telefon isteğe bağlıdır."] },
+    ],
+    close: { title: "Başka bir siteniz mi var?", text: "Adresi değiştirin, yeniden tarayın.", again: "Yeni tarama" },
+  },
+  setup: {
+    title: "UCookie nasıl kurulur?",
+    text: "Kullandığınız altyapıyı bulun, adımları uygulayın. Kod her yerde aynıdır, yalnız ekleneceği ekran değişir.",
+  },
+  switching: {
+    title: "Çerez aracını değiştirmek",
+    text: "Neyin taşındığı, neyin taşınmadığı ve geçişin sırası. Başka bir araçtan UCookie'ye geçenler için.",
+  },
+  shop: {
+    title: "E-ticarette çerez izni",
+    text: "Sepeti bozmadan, ölçümü gereksiz yere kaybetmeden izin almak. Mağaza yöneten ekipler için.",
+  },
+  data: {
+    title: "Veri ve güvenlik",
+    text: "İzin kaydında ne durur, kim görür, nasıl dışarı alınır. Kısa ve teknik yanıtlar.",
+  },
   footer: {
     text: "KVKK ve GDPR için çerez yönetim platformu.",
     product: "Ürün",
@@ -462,6 +619,7 @@ export const tr = {
     support: "Destek",
     privacy: "Gizlilik politikası",
     legal: "Yasal",
+    guides: "Rehberler",
   },
   notFound: {
     title: "Bu sayfa yenmiş",

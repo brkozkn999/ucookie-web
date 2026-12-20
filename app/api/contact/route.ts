@@ -1,24 +1,14 @@
+import { foreign, limiter, reply } from "@/lib/guard";
+import { isEmail, sendLead } from "@/lib/lead";
+import { isHuman } from "@/lib/turnstile";
+
 const limits = { name: 120, email: 200, phone: 40, site: 200, message: 4000 } as const;
 type Field = keyof typeof limits;
 
-const WINDOW = 10 * 60 * 1000;
-const MAX_REQUESTS = 5;
-const recent = new Map<string, number[]>();
-
-const limited = (key: string) => {
-  const now = Date.now();
-  if (recent.size > 5000) recent.clear();
-  const hits = (recent.get(key) ?? []).filter((time) => now - time < WINDOW);
-  hits.push(now);
-  recent.set(key, hits);
-  return hits.length > MAX_REQUESTS;
-};
-
-const reply = (status: number, code: string) => Response.json({ code }, { status });
+const limited = limiter(5, 10 * 60 * 1000);
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== request.headers.get("host")) return reply(403, "origin");
+  if (foreign(request)) return reply(403, "origin");
 
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return reply(400, "body");
@@ -31,21 +21,12 @@ export async function POST(request: Request) {
     data[field] = value;
   }
   if (!data.name) return reply(400, "name");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return reply(400, "email");
+  if (!isEmail(data.email)) return reply(400, "email");
   if (!data.message) return reply(400, "message");
 
-  const client = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
-  if (limited(client)) return reply(429, "limit");
+  if (limited(request)) return reply(429, "limit");
+  if (!(await isHuman(body.token, request.headers.get("cf-connecting-ip")))) return reply(400, "robot");
 
-  const target = process.env.CONTACT_WEBHOOK_URL;
-  if (!target) return reply(503, "unconfigured");
-
-  const sent = await fetch(target, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ source: "ucookie-web", lang: body.lang === "en" ? "en" : "tr", ...data }),
-    signal: AbortSignal.timeout(8000),
-  }).catch(() => null);
-
-  return sent?.ok ? reply(200, "ok") : reply(502, "delivery");
+  const code = await sendLead({ source: "ucookie-web", lang: body.lang === "en" ? "en" : "tr", ...data });
+  return reply(code === "ok" ? 200 : code === "unconfigured" ? 503 : 502, code);
 }

@@ -11,6 +11,7 @@ import { PageMotion } from "@/components/PageMotion";
 import { Regions } from "@/components/Regions";
 import { Schema } from "@/components/Schema";
 import { Go, Shot, Title } from "@/components/Shot";
+import { Updated } from "@/components/Updated";
 import { Words } from "@/components/Words";
 import { content, feature, homeQuestions } from "@/lib/content";
 import { route, type Lang } from "@/lib/site";
@@ -22,10 +23,18 @@ export const Home = ({ lang }: { lang: Lang }) => {
       <Schema page="home" lang={lang} />
       <Header page="home" lang={lang} text={text.nav} />
       <PageMotion>
-        <Hero text={text.hero} contact={route("contact", lang)} features={route("features", lang)} />
+        <Hero text={text.hero} contact={route("contact", lang)} scan={route("scan", lang)} />
+        <section className="section customers">
+          <div className="title-row">
+            <h2>{text.customers.title}</h2>
+            <Link className="text-link" href={route("customers", lang)}>{text.customers.link}</Link>
+          </div>
+          <LogoStrip />
+        </section>
         <section className="statement">
           <h2>{text.what.title}</h2>
           <p>{text.what.text}</p>
+          <Updated page="home" lang={lang} />
         </section>
         <section className="section">
           <Film text={text.film} />
@@ -55,17 +64,11 @@ export const Home = ({ lang }: { lang: Lang }) => {
           <Shot name="kayitlar" lang={lang} title={text.records.title} text={text.records.text} alt={text.records.alt} go={text.go.demo} href={feature(lang, 3)} />
           <p className="note">{text.records.note}</p>
         </section>
-        <section className="section customers">
-          <div className="title-row">
-            <h2><Words text={text.customers.title} /></h2>
-            <Link className="text-link" href={route("customers", lang)}>{text.customers.link}</Link>
-          </div>
-          <LogoStrip />
-        </section>
         <section className="dark">
           <div className="dark-title">
             <h2><Words text={text.faq.title} /></h2>
             <Link className="text-link" href={route("faq", lang)}>{text.faq.link}</Link>
+            <Link className="text-link" href={route("guide", lang)}>{text.nav.guide}</Link>
           </div>
           <Faq items={homeQuestions(lang)} name="sorular" />
         </section>

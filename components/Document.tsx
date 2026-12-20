@@ -17,7 +17,7 @@ export const Document = ({ lang, children }: { lang: Lang; children: ReactNode }
       {children}
       <Footer lang={lang} />
       <Whats text={content[lang].whatsapp} />
-      <Chat />
+      <Chat text={content[lang].chat} />
     </body>
   </html>
 );

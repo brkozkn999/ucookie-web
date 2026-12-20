@@ -30,6 +30,36 @@ export const en: Content = {
       title: "Cookie policy | UCookie",
       description: "Which cookies ucookie.com.tr uses, how long they last and how to delete them, including the live chat cookies.",
     },
+    guide: {
+      title: "Cookie consent guide: GDPR, KVKK and Consent Mode | UCookie",
+      description:
+        "What cookie consent is, which cookies need it, how GDPR and KVKK differ and how high the fines are. A guide based on official sources.",
+    },
+    scan: {
+      title: "Free cookie scan | UCookie",
+      description:
+        "Enter your site address and see the cookies on the home page, plus analytics and advertising tags not linked to consent. The result opens on the same page.",
+    },
+    setup: {
+      title: "Setup: WordPress, Shopify, ikas, T-Soft and GTM | UCookie",
+      description:
+        "How to add UCookie to your site. Steps for WordPress, Shopify, ikas, T-Soft and Google Tag Manager, plus the checks to run after setup.",
+    },
+    switching: {
+      title: "How to switch cookie consent tools | UCookie",
+      description:
+        "What moves when you switch cookie consent tools, what happens to old consent records and in which order to change the code.",
+    },
+    shop: {
+      title: "Cookie consent for online stores | UCookie",
+      description:
+        "Which cookies need consent in a store, what happens to sales measurement without it and what to check before going live.",
+    },
+    data: {
+      title: "Data and security | UCookie",
+      description:
+        "What UCookie keeps in a consent record, how it uses the IP address, who can access records and how you take your data out.",
+    },
     contact: {
       title: "Demo and contact | UCookie",
       description: "Ask for a UCookie demo or send us a question. Phone: +90 216 642 53 88. Ümraniye, Istanbul, Türkiye.",
@@ -40,10 +70,15 @@ export const en: Content = {
     text: "Finds cookies, asks for consent, applies it and keeps proof.",
     longTitle: "UCookie: cookie consent platform for GDPR and KVKK",
     longText: "UCookie scans your site for cookies, asks visitors for consent, applies their choice and keeps the record. Google Consent Mode v2 is built in and setup is one line of script.",
-    keywords: ["cookie consent", "consent management platform", "GDPR cookie banner", "KVKK cookie consent", "Google Consent Mode v2", "cookie scanner", "consent records", "UCookie"],
   },
   updated: "Last updated:",
   nav: {
+    scan: "Free scan",
+    setup: "Setup",
+    switching: "Switching tools",
+    shop: "Consent for online stores",
+    data: "Data and security",
+    guide: "Cookie consent guide",
     cookies: "Cookie policy",
     features: "Features",
     customers: "Customers",
@@ -62,7 +97,7 @@ export const en: Content = {
     title: ["Cookie consent,", "down to the chip"],
     lead: "UCookie finds the cookies on your site, asks your visitors for consent, applies the answer and keeps the record. For GDPR and KVKK.",
     cta: "Get a demo",
-    more: "See what it does",
+    more: "Scan your site for free",
     card: {
       title: "The chips on this cookie are yours",
       text: "The necessary ones stay. You decide on the rest.",
@@ -77,7 +112,7 @@ export const en: Content = {
   },
   what: {
     title: "What does UCookie do?",
-    text: "UCookie is a platform that manages cookie consent for websites. It scans the site and lists its cookies, shows visitors the consent window, keeps refused categories from running and stores every choice as proof.",
+    text: "UCookie is a cookie consent platform developed by Uzman CRM. It scans the site and lists its cookies, shows visitors the consent window, holds back tags linked to refused categories and stores every choice as proof. It is built for sites that work with GDPR, KVKK and Google Consent Mode v2.",
   },
   film: {
     label: "UCookie product film",
@@ -160,8 +195,8 @@ export const en: Content = {
         text: "Google Consent Mode v2 is built in. Advertising and analytics signals stay denied until the visitor chooses, then update. The values here show the choice you made on the cookie at the top of the page.",
       },
       {
-        title: "Scripts wait for permission",
-        text: "Link any non-Google tag to a category. The browser will not run that script until the visitor allows the category.",
+        title: "Linked scripts wait for permission",
+        text: "Link any non-Google tag to a category. The browser will not run that script until the visitor allows the category. A tag you do not link does not wait, so go through every tag during setup.",
       },
     ],
     copy: "Copy",
@@ -176,7 +211,7 @@ export const en: Content = {
     title: "Each country, its own rule",
     text: "You decide how the window behaves and which language it uses for each region. Rules are read from top to bottom and the first match applies.",
     items: [
-      { place: "Türkiye", law: "KVKK", mode: "Ask first", text: "Analytics and advertising cookies do not run until the visitor accepts." },
+      { place: "Türkiye", law: "KVKK", mode: "Ask first", text: "Analytics and advertising tags linked to a category wait until the visitor accepts." },
       { place: "European Union", law: "GDPR", mode: "Ask first", text: "Every optional category starts off. Refusing is as easy as accepting." },
       { place: "United Kingdom", law: "UK GDPR", mode: "Ask first", text: "Same behaviour as the EU under its own rule, with its own language setting." },
       { place: "Brazil", law: "LGPD", mode: "Ask first", text: "Opens in Portuguese and waits for a choice." },
@@ -209,6 +244,11 @@ export const en: Content = {
   go: {
     demo: "Try it on the Features page",
     more: "See the details",
+  },
+  chat: {
+    open: "Open live chat",
+    busy: "Opening the chat",
+    fail: "The chat did not open. Reach us on WhatsApp or by phone.",
   },
   whatsapp: {
     label: "Message us on WhatsApp",
@@ -355,6 +395,7 @@ export const en: Content = {
   },
   contact: {
     title: "Let's look at your site",
+    scan: "Scan your site first",
     text: "Send us your question. If you add your website, we will show you how UCookie would look on it in a short call.",
     pageTitle: "Get in touch",
     name: "Full name",
@@ -365,6 +406,7 @@ export const en: Content = {
     send: "Send request",
     sending: "Sending",
     ok: "We received your request and will reply to the email address you gave.",
+    robot: "The robot check is not complete. Wait a few seconds and try again.",
     fail: "The form could not be sent right now. You can email your request instead:",
     mailSubject: "UCookie demo request",
     errors: { name: "Enter your name", email: "Enter a valid email, for example name@company.com", message: "Tell us briefly what you need" },
@@ -385,7 +427,7 @@ export const en: Content = {
         ["Script size", "About 70 KB compressed, loaded with defer."],
         ["Site platform", "Any site where you can add code to the head."],
         ["Google", "Consent Mode v2, basic and advanced."],
-        ["Other tags", "Linked to a category and held back until it is allowed."],
+        ["Other tags", "You link them to a category and they wait until it is allowed. Unlinked tags do not wait."],
         ["Regional behaviour", "Ask first, right to opt out, notice or off."],
         ["Data transfer", "Webhooks, API keys and export. Cookie lists import from CSV."],
       ],
@@ -440,7 +482,7 @@ export const en: Content = {
     table: "Cookies we use",
     columns: ["Cookie", "Purpose", "Lifetime"],
     rows: [
-      ["uzmanChatBot_…", "Recognises you as the same person in live chat. Set when the chat button loads.", "400 days"],
+      ["uzmanChatBot_…", "Recognises you as the same person in live chat. Not set until you press the chat button.", "400 days"],
       ["started_chat_…", "Remembers that you started a conversation.", "1 day"],
       ["spinocial_messages_…", "Shows your latest messages again after a page reload.", "1 day"],
       ["spinocial_form_submitted_…", "Remembers that you filled in the form before the chat.", "400 days"],
@@ -452,6 +494,121 @@ export const en: Content = {
     privacy: "Privacy Policy",
     ask: "Questions? Write to",
   },
+  guide: {
+    title: "Cookie consent guide",
+    text: "What cookie consent is, which cookies need it and how to set it up on a site. Each section opens with the answer, and the source of every figure is listed below it.",
+    contents: "Contents",
+    sources: "Sources:",
+    more: "Other topics",
+    note: "This guide is general information and does not replace legal advice.",
+    link: "Read the cookie consent guide",
+  },
+  scanner: {
+    title: "Scan your site for free",
+    text: "Fill in the form. In a few seconds this page shows which cookies and tags do not wait for consent.",
+    label: "Site address",
+    placeholder: "yoursite.com",
+    send: "Start the scan",
+    busy: "Scanning",
+    privacy: ["We use your details to get back to you about this scan. Details: ", "Privacy Policy", "."],
+    errors: {
+      site: "Enter a valid domain, for example yoursite.com",
+      name: "Enter your name",
+      email: "Enter a valid email, for example name@company.com",
+      robot: "The robot check is not complete. Wait a few seconds and try again.",
+      notfound: "We could not find this domain. Check the spelling.",
+      refused: "The site did not accept an automated visit. The full scan uses a real browser.",
+      unreachable: "We could not reach the site. Try again in a moment.",
+      limit: "That was a lot of scans in a short time. Try again in ten minutes.",
+    },
+    report: "Scan report",
+    sample: "Sample report",
+    sampleHost: "yoursite.com",
+    found: "Not linked to consent, as far as we see: {n}.",
+    clean: "We saw nothing obvious that should be linked to consent.",
+    partial: "Tags come from Google Tag Manager and we could not read inside it. This result does not mean the site is clean.",
+    columns: ["Found", "Category", "Cookie or lifetime", "Status"],
+    kinds: { necessary: "Necessary", functional: "Functional", analytics: "Analytics", ads: "Advertising", unknown: "Unknown" },
+    states: { loads: "Not linked to consent", waits: "Waits for consent", signals: "Consent Mode signal found", unclear: "Consent setting not readable" },
+    cookieStates: { ok: "No consent needed", wait: "Waits for consent", warn: "Written before consent", ask: "Check what it does" },
+    script: "Set by a script",
+    session: "Session",
+    short: "Less than a day",
+    days: "days",
+    hasConsent: "The page has a consent tool. Some tools stop tags in the browser, which this scan cannot see.",
+    noConsent: "We did not find a consent tool we recognise on the page.",
+    manager: "Known tags inside Google Tag Manager are in the list. The scan cannot tell which pages they run on.",
+    managerUnread: "Google Tag Manager is present, but we could not read the tags inside it.",
+    limit: "This is a preliminary scan and does not replace a legal assessment.",
+    copy: "Copy the report",
+    copied: "Report copied",
+    copyFail: "Could not copy",
+    next: {
+      found: { title: "Let's link these to consent", text: "On a call we open the full scan of your site together and link every tag to its category." },
+      partial: { title: "Let's look inside Tag Manager together", text: "The full scan opens pages in a real browser and lists every cookie that gets written." },
+      clean: { title: "Let's check your other pages too", text: "This scan only reads the home page. Product, basket and form pages may run other tags." },
+      demo: "Ask for a full scan",
+      setup: "See the setup steps",
+    },
+    need: {
+      title: "Which cookies need consent?",
+      columns: ["Category", "What it does", "Example", "Consent"],
+      rows: [
+        ["Necessary", "Runs the site", "Session, basket, security", "Not needed"],
+        ["Functional", "Remembers preferences", "Language, video, live support", "Depends on the purpose"],
+        ["Analytics", "Measures visits", "Google Analytics, Hotjar", "Needed"],
+        ["Advertising", "Shows and measures ads", "Meta Pixel, Google Ads", "Needed"],
+      ],
+      note: "The same tool can serve a different purpose on two sites. The purpose decides.",
+    },
+    full: {
+      title: "The panel picks up where this scan stops",
+      text: "This page shows what does not wait for consent. The panel fixes it.",
+      gains: [
+        ["Visits in a real browser", "Finds cookies written by scripts, with their real lifetime."],
+        ["Catches what comes before consent", "Cookies written too early are marked in the list."],
+        ["Sorts in one click", "It places the cookies it knows. You choose the rest."],
+        ["Scans again every week", "New cookies on your home page land in the list."],
+        ["Asks for consent and keeps the record", "The consent window and the records share one panel."],
+      ],
+      demo: "Get a demo",
+      more: "All features",
+      scene: {
+        label: "The Cookie Scanner in the panel: five pages are visited, six cookies are found and sorted into categories in one click",
+        visited: "pages visited",
+        cookies: "cookies",
+        waiting: "waiting",
+        early: "Before consent",
+        pages: ["Home", "Products", "Product", "Basket", "Contact"],
+      },
+    },
+    faqTitle: "About the scan",
+    faq: [
+      { q: "Is the cookie scan free?", a: ["Yes. The scan on this page is free and asks for no payment details. The result opens on the same page."] },
+      { q: "What does the scan find?", a: ["It finds cookies set by the server and known analytics and advertising tags in the page code and in your Google Tag Manager container. It also checks for a consent tool and the Google Consent Mode default."] },
+      { q: "Why does another scanner give a different result?", a: ["Some scanners run the scripts on the page and count the cookies written at that moment. This scan does not run scripts. It finds the tag and shows the cookie it usually sets. The complete list with real lifetimes needs the scan in the panel."] },
+      { q: "Does the result mean my site complies with GDPR or KVKK?", a: ["No. The result shows where to look. Compliance also depends on your privacy notice, the consent window and the records. Work with your legal adviser for an assessment."] },
+      { q: "How often should a site be scanned?", a: ["Scan whenever you add a new tag, plugin or campaign code. Repeating it at regular intervals is a good habit even without changes. In the UCookie panel you can turn on an automatic weekly scan."] },
+      { q: "Why do you ask for my contact details?", a: ["So that we can get back to you about the result. Your name, email, phone if you gave one, site address and the tags we found are passed to our team. The phone number is optional."] },
+    ],
+    close: { title: "Have another site?", text: "Change the address and scan again.", again: "New scan" },
+  },
+  setup: {
+    title: "How do you set up UCookie?",
+    text: "Find your platform and follow the steps. The code is the same everywhere, only the screen you paste it into changes.",
+  },
+  switching: {
+    title: "Switching cookie consent tools",
+    text: "What moves, what does not and the order to follow. For teams coming to UCookie from another tool.",
+  },
+  shop: {
+    title: "Cookie consent for online stores",
+    text: "Asking for consent without breaking the basket or losing measurement you could have kept. For teams that run a store.",
+  },
+  data: {
+    title: "Data and security",
+    text: "What a consent record holds, who sees it and how you take it out. Short, technical answers.",
+  },
   footer: {
     text: "Cookie consent platform for GDPR and KVKK.",
     product: "Product",
@@ -461,6 +618,7 @@ export const en: Content = {
     support: "Support",
     privacy: "Privacy policy",
     legal: "Legal",
+    guides: "Guides",
   },
   notFound: {
     title: "Someone ate this page",

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { content, homeQuestions } from "./content";
-import { COMPANY, PAGE_KEYS, ROUTES, SITE_URL, UPDATED, absolute, route, type Lang, type PageKey } from "./site";
+import { ARTICLE_KEYS, articles, content, homeQuestions } from "./content";
+import { COMPANY, PAGE_KEYS, ROUTES, SITE_URL, UPDATED, absolute, route, type ArticleKey, type Lang, type PageKey } from "./site";
+
+const isArticle = (page: PageKey): page is ArticleKey => (ARTICLE_KEYS as PageKey[]).includes(page);
 
 export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
   const { title, description } = content[lang].meta[page];
@@ -10,7 +12,6 @@ export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
   return {
     title,
     description,
-    keywords: home ? social.keywords : undefined,
     authors: [{ name: COMPANY.name, url: COMPANY.url }],
     publisher: COMPANY.name,
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
@@ -20,7 +21,7 @@ export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
       languages: { tr: absolute(ROUTES[page].tr), en: absolute(ROUTES[page].en), "x-default": absolute(ROUTES[page].tr) },
     },
     openGraph: {
-      type: "website",
+      type: isArticle(page) ? "article" : "website",
       siteName: "UCookie",
       title: home ? social.title : title,
       description: home ? social.text : description,
@@ -43,6 +44,9 @@ const organization = {
   name: COMPANY.name,
   url: COMPANY.url,
   foundingDate: COMPANY.founded,
+  sameAs: [COMPANY.linkedin],
+  knowsAbout: ["Cookie consent", "KVKK", "GDPR", "Google Consent Mode v2", "CRM"],
+  contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: COMPANY.support.replace(/\s/g, ""), email: COMPANY.email },
   email: COMPANY.email,
   telephone: COMPANY.phone.replace(/\s/g, ""),
   address: {
@@ -70,7 +74,7 @@ const faq = (page: PageKey, lang: Lang) => ({
   "@type": "FAQPage",
   "@id": `${absolute(route(page, lang))}#faq`,
   inLanguage: lang,
-  mainEntity: (page === "home" ? homeQuestions(lang) : content[lang].faq.groups.flatMap((group) => group.items)).map((item) => ({
+  mainEntity: (page === "home" ? homeQuestions(lang) : page === "scan" ? content[lang].scanner.faq : content[lang].faq.groups.flatMap((group) => group.items)).map((item) => ({
     "@type": "Question",
     name: item.q,
     acceptedAnswer: { "@type": "Answer", text: item.a.join(" ") },
@@ -112,6 +116,35 @@ const PAGE_TYPE: Record<PageKey, string> = {
   about: "AboutPage",
   contact: "ContactPage",
   cookies: "WebPage",
+  guide: "WebPage",
+  scan: "WebPage",
+  setup: "WebPage",
+  switching: "WebPage",
+  shop: "WebPage",
+  data: "WebPage",
+};
+
+const article = (page: ArticleKey, lang: Lang) => {
+  const url = absolute(route(page, lang));
+  const { title, description } = content[lang].meta[page];
+  const sections = articles[page][lang];
+  const citation = [...new Set(sections.flatMap((section) => section.sources.map(([, source]) => source)))];
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: content[lang][page].title,
+    alternativeHeadline: title,
+    description,
+    inLanguage: lang,
+    image: absolute(`/og-${lang}.jpg`),
+    datePublished: "2026-12-20",
+    dateModified: UPDATED[page],
+    author: { "@id": ORG },
+    publisher: { "@id": ORG },
+    mainEntityOfPage: { "@id": `${url}#page` },
+    articleSection: sections.map((section) => section.q),
+    ...(citation.length > 0 && { citation }),
+  };
 };
 
 export const pageSchema = (page: PageKey, lang: Lang) => {
@@ -120,11 +153,12 @@ export const pageSchema = (page: PageKey, lang: Lang) => {
   const graph: object[] = [
     organization,
     { "@type": "WebSite", "@id": SITE, url: SITE_URL, name: "UCookie", inLanguage: ["tr", "en"], publisher: { "@id": ORG } },
-    { "@type": PAGE_TYPE[page], "@id": `${url}#page`, url, name: title, description, inLanguage: lang, dateModified: UPDATED, isPartOf: { "@id": SITE }, about: { "@id": APP } },
+    { "@type": PAGE_TYPE[page], "@id": `${url}#page`, url, name: title, description, inLanguage: lang, dateModified: UPDATED[page], isPartOf: { "@id": SITE }, about: { "@id": APP } },
     software(lang),
   ];
   graph.push(page === "home" ? film(lang) : breadcrumb(page, lang));
-  if (page === "faq" || page === "home") graph.push(faq(page, lang));
+  if (page === "faq" || page === "home" || page === "scan") graph.push(faq(page, lang));
+  if (isArticle(page)) graph.push(article(page, lang));
   return { "@context": "https://schema.org", "@graph": graph };
 };
 

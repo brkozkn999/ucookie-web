@@ -1,0 +1,217 @@
+.scene .ss-stage {
+  --ss-text-strong: #0f172a;
+  --ss-text: #475569;
+  background: none;
+  font-family: inherit;
+}
+
+.scene .scene-window {
+  position: absolute;
+  inset: 8px 8px auto;
+  height: 462px;
+}
+
+.scene .scene-body {
+  min-height: 100%;
+  padding: 16px 20px 0;
+  background: var(--ss-surface);
+  color: var(--ss-text);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.scene .scene-head,
+.scene .scene-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.scene .scene-head {
+  justify-content: space-between;
+}
+
+.scene .scene-site {
+  color: var(--ss-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.scene .scene-note {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.scene .scene-pages {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.scene .scene-pages span {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.scene .scene-pages span::before,
+.scene .scene-pages span::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: #d8e1ea;
+}
+
+.scene .scene-pages span::after {
+  background: var(--ss-accent);
+  scale: 0 1;
+  transform-origin: 0 50%;
+}
+
+.scene .scene-pages span[data-state="now"]::after {
+  scale: 0.7 1;
+  transition: scale 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scene .scene-pages span[data-state="done"]::after {
+  scale: 1;
+  transition: scale 0.2s ease-out;
+}
+
+.scene .scene-tools {
+  margin-top: 16px;
+  padding-bottom: 12px;
+}
+
+.scene .scene-tools > div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.scene .scene-tools b {
+  color: var(--ss-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.scene .scene-tools > :last-child {
+  margin-left: auto;
+}
+
+.scene .scene-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.05fr) 62px 92px;
+  align-items: center;
+  gap: 12px;
+  height: 38px;
+  border-top: 1px solid #e3e9f0;
+  white-space: nowrap;
+}
+
+.scene .scene-row-head {
+  height: 30px;
+  font-size: 12px;
+}
+
+.scene .scene-row:not(.scene-row-head) > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.scene .scene-real {
+  opacity: 0;
+  transition: opacity 0.16s linear;
+}
+
+.scene .scene-bar {
+  position: absolute;
+  left: 0;
+  transition: opacity 0.16s linear;
+}
+
+.scene .scene-row[data-ready] .scene-real {
+  opacity: 1;
+}
+
+.scene .scene-row[data-ready] .scene-bar {
+  opacity: 0;
+}
+
+.scene .scene-name {
+  color: var(--ss-text-strong);
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+.scene .scene-name i {
+  margin-left: 8px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-family: var(--font-text), sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.scene .scene-kind {
+  display: inline-flex;
+  align-items: center;
+  width: 92px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #e8f0f7;
+  color: var(--ss-text-strong);
+  font-weight: 500;
+  transition: opacity 0.16s linear, background-color 0.2s;
+}
+
+.scene .scene-kind[data-kind="-1"] {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #b6c3d1;
+  color: var(--ss-text);
+}
+
+.scene .scene-kind[data-kind="1"] {
+  background: #d7f5ea;
+}
+
+.scene .scene-kind[data-kind="2"] {
+  background: #dde8fe;
+}
+
+.scene .scene-kind[data-kind="3"] {
+  background: #ffe6c2;
+}
+
+.scene .ss-stage[data-layout="compact"] .scene-window {
+  inset-inline: 2px;
+}
+
+.scene .ss-stage[data-layout="compact"] .scene-body {
+  padding-inline: 14px;
+}
+
+.scene .ss-stage[data-layout="compact"] .scene-tools {
+  gap: 12px;
+}
+
+.scene .ss-stage[data-layout="compact"] .scene-row {
+  grid-template-columns: minmax(0, 1fr) 56px 92px;
+  gap: 8px;
+}
+
+.scene .ss-stage[data-layout="compact"] .scene-row > span:nth-child(2) {
+  display: none;
+}

@@ -8,14 +8,14 @@ import { setChoice, useChoice, type Category } from "@/lib/consent";
 const CATEGORIES: Category[] = ["functional", "analytics", "ads"];
 const SIZES = "(max-width: 48em) min(100vw, 27rem), 46rem";
 
-const Layer = ({ name, on }: { name?: Category; on?: boolean }) => {
+export const Layer = ({ name, on, sizes = SIZES }: { name?: Category; on?: boolean; sizes?: string }) => {
   const file = name ? `/hero/butun-${name}` : "/hero/butun";
   return (
     <img
       className={name ? "cookie-chips" : "cookie-base"}
       data-on={on}
       srcSet={[640, 960, 1440, 1920].map((width) => `${file}-${width}.avif ${width}w`).join(", ")}
-      sizes={SIZES}
+      sizes={sizes}
       src={`${file}-960.avif`}
       width={1920}
       height={1228}
@@ -26,7 +26,7 @@ const Layer = ({ name, on }: { name?: Category; on?: boolean }) => {
   );
 };
 
-export const Hero = ({ text, contact, features }: { text: Content["hero"]; contact: string; features: string }) => {
+export const Hero = ({ text, contact, scan }: { text: Content["hero"]; contact: string; scan: string }) => {
   const choice = useChoice();
   const [ready, setReady] = useState(false);
 
@@ -50,7 +50,7 @@ export const Hero = ({ text, contact, features }: { text: Content["hero"]; conta
           <p className="lead">{text.lead}</p>
           <div className="actions">
             <Link className="button" href={contact}>{text.cta}</Link>
-            <Link className="text-link" href={features}>{text.more}</Link>
+            <Link className="text-link" href={scan}>{text.more}</Link>
           </div>
         </div>
       </div>

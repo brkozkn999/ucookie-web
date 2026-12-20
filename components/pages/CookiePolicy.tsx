@@ -1,13 +1,12 @@
 import { content } from "@/lib/content";
-import { COMPANY, PRIVACY, UPDATED, updatedText, type Lang } from "@/lib/site";
+import { COMPANY, PRIVACY, type Lang } from "@/lib/site";
 import { Inner } from "./Inner";
 
 export const CookiePolicy = ({ lang }: { lang: Lang }) => {
   const { cookies } = content[lang];
   return (
-    <Inner page="cookies" lang={lang} title={cookies.title} text={cookies.text} close={false}>
+    <Inner page="cookies" lang={lang} title={cookies.title} text={cookies.text} dated close={false}>
       <section className="section policy">
-        <p>{content[lang].updated} <time dateTime={UPDATED}>{updatedText(lang)}</time></p>
         <h2>{cookies.table}</h2>
         <p>{cookies.none}</p>
         <table className="policy-table">

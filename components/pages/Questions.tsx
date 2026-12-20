@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { content } from "@/lib/content";
-import { UPDATED, updatedText, type Lang } from "@/lib/site";
+import { route, type Lang } from "@/lib/site";
 import { Inner } from "./Inner";
 
 export const Questions = ({ lang }: { lang: Lang }) => {
-  const { faq } = content[lang];
+  const { faq, guide } = content[lang];
   return (
-    <Inner page="faq" lang={lang} title={faq.pageTitle} text={faq.pageText}>
+    <Inner page="faq" lang={lang} title={faq.pageTitle} text={faq.pageText} dated>
       <div className="section questions">
         {faq.groups.map((group) => (
           <section key={group.title}>
@@ -14,7 +15,7 @@ export const Questions = ({ lang }: { lang: Lang }) => {
             <Faq items={group.items} name={group.title} />
           </section>
         ))}
-        <p className="updated">{content[lang].updated} <time dateTime={UPDATED}>{updatedText(lang)}</time></p>
+        <p><Link className="text-link" href={route("guide", lang)}>{guide.link}</Link></p>
       </div>
     </Inner>
   );

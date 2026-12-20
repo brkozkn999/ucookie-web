@@ -2,9 +2,12 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import type { Content } from "@/lib/content.tr";
+import { isEmail } from "@/lib/lead";
 import { COMPANY, PRIVACY, type Lang } from "@/lib/site";
+import { visitor } from "@/lib/visitor";
+import { SITE_KEY, Turnstile } from "./Turnstile";
 
-type Status = "idle" | "sending" | "ok" | "fail";
+type Status = "idle" | "sending" | "ok" | "fail" | "robot";
 type Required = "name" | "email" | "message";
 
 const FIELDS = [
@@ -15,7 +18,7 @@ const FIELDS = [
 ] as const;
 
 const invalid = (field: string, value: string) => {
-  if (field === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  if (field === "email") return !isEmail(value.trim());
   return (field === "name" || field === "message") && !value.trim();
 };
 
@@ -24,6 +27,8 @@ export const ContactForm = ({ text, lang }: { text: Content["contact"]; lang: La
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<Required, boolean>>>({});
   const [mail, setMail] = useState("");
+  const [token, setToken] = useState("");
+  const [round, setRound] = useState(0);
 
   const check = (field: string, value: string) => setErrors((list) => ({ ...list, [field]: invalid(field, value) }));
   const recheck = (field: string, value: string) => errors[field as Required] && check(field, value);
@@ -38,17 +43,22 @@ export const ContactForm = ({ text, lang }: { text: Content["contact"]; lang: La
       (form.current?.elements.namedItem(wrong[0]) as HTMLElement | null)?.focus();
       return;
     }
+    if (SITE_KEY && !token) return setStatus("robot");
     setStatus("sending");
     const response = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...values, lang }),
+      body: JSON.stringify({ ...values, lang, token }),
     }).catch(() => null);
+    const body = await response?.json().catch(() => null);
+    setToken("");
+    setRound((count) => count + 1);
     if (response?.ok) {
       form.current?.reset();
       setStatus("ok");
       return;
     }
+    if (body?.code === "robot") return setStatus("robot");
     const lines = [values.message, "", values.name, values.email, values.phone, values.site].filter((line, index) => line || index === 1);
     setMail(`mailto:${COMPANY.email}?subject=${encodeURIComponent(text.mailSubject)}&body=${encodeURIComponent(lines.join("\n"))}`);
     setStatus("fail");
@@ -71,6 +81,7 @@ export const ContactForm = ({ text, lang }: { text: Content["contact"]; lang: La
               type={field.type}
               autoComplete={field.autoComplete}
               maxLength={field.max}
+              defaultValue={visitor[field.name]}
               required={required}
               aria-invalid={required && errors[field.name as Required] ? true : undefined}
               aria-describedby={required ? `hata-${field.name}` : undefined}
@@ -89,9 +100,11 @@ export const ContactForm = ({ text, lang }: { text: Content["contact"]; lang: La
       <input className="trap" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p className="field-wide contact-privacy">{text.privacy[0]}<a className="text-link" href={PRIVACY[lang]} target="_blank" rel="noopener">{text.privacy[1]}</a>{text.privacy[2]}</p>
       <div className="field-wide contact-send">
+        {SITE_KEY && <Turnstile key={round} lang={lang} onToken={setToken} />}
         <button className="button" type="submit" aria-disabled={status === "sending"}>{status === "sending" ? text.sending : text.send}</button>
         <p role="status">
           {status === "ok" && text.ok}
+          {status === "robot" && text.robot}
           {status === "fail" && <>{text.fail} <a className="text-link" href={mail}>{COMPANY.email}</a></>}
         </p>
       </div>
